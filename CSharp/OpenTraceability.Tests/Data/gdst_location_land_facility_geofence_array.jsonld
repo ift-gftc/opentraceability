@@ -1,0 +1,39 @@
+{
+  "@context": {
+    "cbvmda": "urn:epcglobal:cbvmda:mda",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "gs1": "http://gs1.org/voc/",
+    "@vocab": "http://gs1.org/voc/",
+    "gdst": "https://traceability-dialogue.org/vocab"
+  },
+  "@type": "gs1:Place",
+  "globalLocationNumber": "urn:gdst:example.org:location:loc:fish.farm",
+  "gdst:locationClassification": [
+    {
+      "type": "GDST",
+      "value": "Land Facility"
+    }
+  ],
+  "geoFence": [
+    {
+      "@type": "gs1:GeoCoordinates",
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    {
+      "@type": "gs1:GeoCoordinates",
+      "latitude": 37.7849,
+      "longitude": -122.4194
+    },
+    {
+      "@type": "gs1:GeoCoordinates",
+      "latitude": 37.7849,
+      "longitude": -122.4094
+    },
+    {
+      "@type": "gs1:GeoCoordinates",
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  ]
+}

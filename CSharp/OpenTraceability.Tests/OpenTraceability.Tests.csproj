@@ -42,6 +42,9 @@
 
 	<ItemGroup>
 		<EmbeddedResource Include="Data\*" />
+		<EmbeddedResource Include="..\..\docs\gdst\gdst_openapi.json">
+			<Link>Data\gdst_openapi.json</Link>
+		</EmbeddedResource>
 		<EmbeddedResource Include="Configurations\appsettings.TestServer.json" Condition="'$(ExcludeConfigFilesFromBuildOutput)'!='true'">
 			<ExcludeFromSingleFile>true</ExcludeFromSingleFile>
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
