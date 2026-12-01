@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "cbvmda": "urn:epcglobal:cbvmda:mda",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "gs1": "http://gs1.org/voc/",
+    "@vocab": "http://gs1.org/voc/",
+    "gdst": "https://traceability-dialogue.org/vocab"
+  },
+  "@type": "gs1:Place",
+  "globalLocationNumber": "urn:gdst:example.org:location:loc:processor.plant",
+  "gdst:locationClassification": [
+    {
+      "type": "GDST",
+      "value": "Land Facility"
+    }
+  ],
+  "address": {
+    "@type": "gs1:PostalAddress",
+    "streetAddress": [
+      {
+        "@value": "Staple Court, 11 Staple Inn Buildings",
+        "@language": "en"
+      }
+    ],
+    "postalCode": "WC1V 7QH",
+    "addressCountry": {
+      "@type": "gs1:Country",
+      "countryCode": "GB"
+    }
+  }
+}
