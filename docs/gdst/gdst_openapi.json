@@ -425,7 +425,7 @@
           "masterdata"
         ],
         "summary": "Master data for a party, location or product.",
-        "description": "Returns the GS1 Web Vocabulary description of an identifier referenced by an event.\n\nReached by following the `gs1:masterData` link from the resolver, so its URL is chosen by the implementation and must not be hard-coded; the path here is a convention. What is required is the payload: `gs1:Organization`, `gs1:Place` or `gs1:Product`, in GS1 Web Vocabulary JSON-LD. A location must carry at least one of `address`, `geo` or `geoFence`.",
+        "description": "Returns the GS1 Web Vocabulary description of an identifier referenced by an event.\n\nReached by following the `gs1:masterData` link from the resolver, so its URL is chosen by the implementation and must not be hard-coded; the path here is a convention. What is required is the payload: `gs1:Organization`, `gs1:Place` or `gs1:Product`, in GS1 Web Vocabulary JSON-LD. A location classified `Land Facility` must carry an `address` or a `geo`; a `Vessel` needs neither. A geofence is a `geo` holding a `gs1:GeoShape`.",
         "operationId": "getMasterData",
         "parameters": [
           {
@@ -924,6 +924,61 @@
         },
         "additionalProperties": true
       },
+      "GeoShape": {
+        "type": "object",
+        "description": "An area in the GS1 Web Vocabulary: a polygon (how the GDST Core module describes a geofence), a circle, a line or a box. Every shape is a string of space-separated latitude longitude pairs, in the order the Core Module Master Data article shows.",
+        "required": [
+          "@type"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "polygon"
+            ]
+          },
+          {
+            "required": [
+              "circle"
+            ]
+          },
+          {
+            "required": [
+              "line"
+            ]
+          },
+          {
+            "required": [
+              "box"
+            ]
+          }
+        ],
+        "properties": {
+          "@type": {
+            "type": "string",
+            "const": "gs1:GeoShape"
+          },
+          "polygon": {
+            "type": "string",
+            "description": "Space-separated latitude longitude pairs; the first pair equals the last.",
+            "examples": [
+              "37.7749 -122.4194 37.7849 -122.4194 37.7849 -122.4094 37.7749 -122.4194"
+            ]
+          },
+          "circle": {
+            "type": "string",
+            "description": "A latitude longitude radius triple, radius in metres."
+          },
+          "line": {
+            "type": "string",
+            "description": "Space-separated latitude longitude pairs forming a line."
+          },
+          "box": {
+            "type": "string",
+            "description": "Two latitude longitude pairs: the south-west and the north-east corner."
+          }
+        },
+        "additionalProperties": true
+      },
       "PartyMasterData": {
         "type": "object",
         "description": "A trading partner.\n\nEach KDE has two names: the CBV master data attribute name, used in EPCIS XML master data and in the GDST KDE tables, and the GS1 Web Vocabulary name, used in JSON-LD. Property keys here are the Web Vocabulary names, because that is what travels on the wire; `x-kde-name` gives the CBV name for each, so this document can be read against the GDST KDE tables.",
@@ -958,46 +1013,44 @@
       },
       "LocationMasterData": {
         "type": "object",
-        "description": "A physical facility or node. Must carry at least one of `address`, `geo` or `geoFence`: a vessel or a fishing ground is better described by a point or an area than by a postal address.\n\nEach KDE has two names: the CBV master data attribute name, used in EPCIS XML master data and in the GDST KDE tables, and the GS1 Web Vocabulary name, used in JSON-LD. Property keys here are the Web Vocabulary names, because that is what travels on the wire; `x-kde-name` gives the CBV name for each, so this document can be read against the GDST KDE tables.\n\nClassifications (`gdst:productClassification`, `gdst:locationClassification`) are GDST extension attributes on the master data element, not core EPCIS/CBV attributes. They let data be filtered by what a product is or what kind of place a location is — \"all wild-caught seafood\", \"all vessels\".",
+        "description": "A physical facility or node. A location classified `Land Facility` must carry an `address` or a `geo`. A `Vessel` is identified by its registration details and needs neither. A geofence is a `geo` holding a `gs1:GeoShape`.\n\nEach KDE has two names: the CBV master data attribute name, used in EPCIS XML master data and in the GDST KDE tables, and the GS1 Web Vocabulary name, used in JSON-LD. Property keys here are the Web Vocabulary names, because that is what travels on the wire; `x-kde-name` gives the CBV name for each, so this document can be read against the GDST KDE tables.\n\nClassifications (`gdst:productClassification`, `gdst:locationClassification`) are GDST extension attributes on the master data element, not core EPCIS/CBV attributes. They let data be filtered by what a product is or what kind of place a location is — \"all wild-caught seafood\", \"all vessels\".",
         "required": [
           "@type",
           "globalLocationNumber"
         ],
-        "anyOf": [
-          {
-            "required": [
-              "address"
-            ],
-            "properties": {
-              "address": {
-                "$ref": "#/components/schemas/PostalAddress"
-              }
-            }
-          },
-          {
-            "required": [
-              "geo"
-            ],
-            "properties": {
-              "geo": {
-                "$ref": "#/components/schemas/GeoCoordinates"
-              }
-            }
-          },
-          {
-            "required": [
-              "geoFence"
-            ],
-            "properties": {
-              "geoFence": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/GeoCoordinates"
+                "if": {
+          "required": [
+            "gdst:locationClassification"
+          ],
+          "properties": {
+            "gdst:locationClassification": {
+              "contains": {
+                "required": [
+                  "value"
+                ],
+                "properties": {
+                  "value": {
+                    "const": "Land Facility"
+                  }
                 }
               }
             }
           }
-        ],
+        },
+        "then": {
+          "anyOf": [
+            {
+              "required": [
+                "address"
+              ]
+            },
+            {
+              "required": [
+                "geo"
+              ]
+            }
+          ]
+        },
         "properties": {
           "@context": {
             "$ref": "#/components/schemas/MasterDataContext"
@@ -1024,16 +1077,16 @@
             "$ref": "#/components/schemas/PostalAddress"
           },
           "geo": {
-            "$ref": "#/components/schemas/GeoCoordinates",
+            "description": "The position or the area of the location: a point as a `gs1:GeoCoordinates`, or an area such as a geofence as a `gs1:GeoShape`.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GeoCoordinates"
+              },
+              {
+                "$ref": "#/components/schemas/GeoShape"
+              }
+            ],
             "x-kde-name": "geoLocation"
-          },
-          "geoFence": {
-            "type": "array",
-            "description": "Coordinates forming the polygon of the site boundary.",
-            "items": {
-              "$ref": "#/components/schemas/GeoCoordinates"
-            },
-            "x-kde-name": "geoFence"
           },
           "gdst:locationClassification": {
             "type": "array",
