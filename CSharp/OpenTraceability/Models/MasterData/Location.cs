@@ -29,10 +29,20 @@ namespace OpenTraceability.Models.MasterData
         [OpenTraceabilityJson("globalLocationNumber")]
         public GLN? GLN { get; set; }
 
+        /// <remarks>
+        /// Not part of GDST 2.0 master data. The event KDE <c>gdst:productOwner</c> replaces it. Kept so
+        /// that documents carrying <c>cbvmda:owning_party</c> still round-trip.
+        /// </remarks>
+        [Obsolete("GDST 2.0 master data does not carry an owning party; use the event KDE gdst:productOwner.")]
         [OpenTraceabilityJson("cbvmda:owning_party")]
         [OpenTraceabilityMasterData("urn:epcglobal:cbv:owning_party")]
         public PGLN? OwningParty { get; set; }
 
+        /// <remarks>
+        /// Not part of GDST 2.0 master data. The event KDE <c>cbvmda:informationProvider</c> replaces it.
+        /// Kept so that documents carrying it on master data still round-trip.
+        /// </remarks>
+        [Obsolete("GDST 2.0 master data does not carry an information provider; use the event KDE cbvmda:informationProvider.")]
         [OpenTraceabilityJson("cbvmda:informationProvider")]
         [OpenTraceabilityMasterData("urn:epcglobal:cbv:mda#informationProvider")]
         public PGLN? InformationProvider { get; set; }

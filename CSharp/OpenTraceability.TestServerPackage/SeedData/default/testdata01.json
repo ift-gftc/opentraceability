@@ -15,14 +15,6 @@
                             "id": "urn:gdst:example.org:party:solution.fisherman",
                             "attributes": [
                                 {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.fisherman"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.fisherman"
-                                },
-                                {
                                     "id": "urn:epcglobal:cbv:mda#name",
                                     "attribute": "Fisherman"
                                 }
@@ -31,14 +23,6 @@
                         {
                             "id": "urn:gdst:example.org:party:solution.hatchery",
                             "attributes": [
-                                {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.hatchery"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.hatchery"
-                                },
                                 {
                                     "id": "urn:epcglobal:cbv:mda#name",
                                     "attribute": "Hatchery Co."
@@ -49,14 +33,6 @@
                             "id": "urn:gdst:example.org:party:solution.feedmill",
                             "attributes": [
                                 {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.feedmill"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.feedmill"
-                                },
-                                {
                                     "id": "urn:epcglobal:cbv:mda#name",
                                     "attribute": "Feed Mill Co."
                                 }
@@ -65,14 +41,6 @@
                         {
                             "id": "urn:gdst:example.org:party:solution.fishfarm",
                             "attributes": [
-                                {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.fishfarm"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.fishfarm"
-                                },
                                 {
                                     "id": "urn:epcglobal:cbv:mda#name",
                                     "attribute": "Fish Farm Co."
@@ -83,14 +51,6 @@
                             "id": "urn:gdst:example.org:party:solution.processor",
                             "attributes": [
                                 {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.processor"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.processor"
-                                },
-                                {
                                     "id": "urn:epcglobal:cbv:mda#name",
                                     "attribute": "Processor Co."
                                 }
@@ -99,14 +59,6 @@
                         {
                             "id": "urn:gdst:example.org:party:solution.importer",
                             "attributes": [
-                                {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.importer"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.importer"
-                                },
                                 {
                                     "id": "urn:epcglobal:cbv:mda#name",
                                     "attribute": "Importer Co."
@@ -145,14 +97,6 @@
                                     "attribute": "https://example.org/vessels/VESSEL1"
                                 },
                                 {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.fisherman"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.fisherman"
-                                },
-                                {
                                     "id": "urn:epcglobal:cbv:mda#name",
                                     "attribute": "Vessel #1"
                                 }
@@ -185,14 +129,6 @@
                                     "attribute": "https://example.org/vessels/VESSEL2"
                                 },
                                 {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.processor"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.processor"
-                                },
-                                {
                                     "id": "urn:epcglobal:cbv:mda#name",
                                     "attribute": "Vessel #2"
                                 }
@@ -211,14 +147,6 @@
                                 {
                                     "id": "urn:epcglobal:cbv:mda#geoLocation",
                                     "attribute": "geo:37.7749,-122.4194"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.processor"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.processor"
                                 },
                                 {
                                     "id": "urn:epcglobal:cbv:mda#name",
@@ -241,14 +169,6 @@
                                     "attribute": "geo:37.7749,-122.4194"
                                 },
                                 {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.hatchery"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.hatchery"
-                                },
-                                {
                                     "id": "urn:epcglobal:cbv:mda#name",
                                     "attribute": "Hatchery"
                                 }
@@ -267,14 +187,6 @@
                                 {
                                     "id": "urn:epcglobal:cbv:mda#geoLocation",
                                     "attribute": "geo:37.7749,-122.4194"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.feedmill"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.feedmill"
                                 },
                                 {
                                     "id": "urn:epcglobal:cbv:mda#name",
@@ -297,14 +209,6 @@
                                     "attribute": "geo:37.7749,-122.4194"
                                 },
                                 {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.fishfarm"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.fishfarm"
-                                },
-                                {
                                     "id": "urn:epcglobal:cbv:mda#name",
                                     "attribute": "Fish Farm"
                                 }
@@ -325,14 +229,6 @@
                                     "attribute": "geo:37.7749,-122.4194"
                                 },
                                 {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.processor"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.processor"
-                                },
-                                {
                                     "id": "urn:epcglobal:cbv:mda#name",
                                     "attribute": "Processor Plant"
                                 }
@@ -351,14 +247,6 @@
                                 {
                                     "id": "urn:epcglobal:cbv:mda#geoLocation",
                                     "attribute": "geo:37.7749,-122.4194"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.importer"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.importer"
                                 },
                                 {
                                     "id": "urn:epcglobal:cbv:mda#name",
@@ -397,14 +285,6 @@
                                     "attribute": "FIL"
                                 },
                                 {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.fisherman"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.fisherman"
-                                },
-                                {
                                     "id": "urn:epcglobal:cbv:mda#speciesForFisheryStatisticsPurposesName",
                                     "attribute": "Thunnus albacares"
                                 },
@@ -440,14 +320,6 @@
                                     "attribute": "FIL"
                                 },
                                 {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.hatchery"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.hatchery"
-                                },
-                                {
                                     "id": "urn:epcglobal:cbv:mda#speciesForFisheryStatisticsPurposesName",
                                     "attribute": "Thunnus albacares"
                                 },
@@ -470,14 +342,6 @@
                                 {
                                     "id": "urn:epcglobal:cbv:mda#descriptionShort",
                                     "attribute": "Fish Feed"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.feedmill"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.feedmill"
                                 }
                             ]
                         },
@@ -507,14 +371,6 @@
                                     "attribute": "FIL"
                                 },
                                 {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.fishfarm"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.fishfarm"
-                                },
-                                {
                                     "id": "urn:epcglobal:cbv:mda#speciesForFisheryStatisticsPurposesName",
                                     "attribute": "Thunnus albacares"
                                 },
@@ -541,14 +397,6 @@
                                 {
                                     "id": "urn:epcglobal:cbv:mda#tradeItemConditionCode",
                                     "attribute": "FIL"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:owning_party",
-                                    "attribute": "urn:gdst:example.org:party:solution.processor"
-                                },
-                                {
-                                    "id": "urn:epcglobal:cbv:mda#informationProvider",
-                                    "attribute": "urn:gdst:example.org:party:solution.processor"
                                 },
                                 {
                                     "id": "urn:epcglobal:cbv:mda#speciesForFisheryStatisticsPurposesName",
