@@ -459,6 +459,37 @@
               ]
             },
             {
+              "id": "urn:gdst:example.org:product:class:solution.broodstock",
+              "attributes": [
+                {
+                  "id": "urn:gdst:kde#productClassification",
+                  "attribute": {
+                    "type": "gdst",
+                    "value": "farmed"
+                  }
+                },
+                {
+                  "id": "urn:gdst:kde#productClassification",
+                  "attribute": {
+                    "type": "gdst",
+                    "value": "live"
+                  }
+                },
+                {
+                  "id": "urn:epcglobal:cbv:mda#descriptionShort",
+                  "attribute": "Tuna Broodstock"
+                },
+                {
+                  "id": "urn:epcglobal:cbv:mda#speciesForFisheryStatisticsPurposesName",
+                  "attribute": "Thunnus albacares"
+                },
+                {
+                  "id": "urn:epcglobal:cbv:mda#speciesForFisheryStatisticsPurposesCode",
+                  "attribute": "YFT"
+                }
+              ]
+            },
+            {
               "id": "urn:gdst:example.org:product:class:solution.fryling",
               "attributes": [
                 {
@@ -1316,12 +1347,25 @@
         "cbvmda:informationProvider": "urn:gdst:example.org:party:solution.fishfarm"
       },
       {
-        "type": "ObjectEvent",
+        "type": "TransformationEvent",
         "eventTime": "2026-05-04T13:13:12.3205079+00:00",
         "eventTimeZoneOffset": "+00:00",
         "eventID": "urn:uuid:515e5838-d8e8-455b-9599-3b9ca47dc0e0",
-        "epcList": [],
-        "action": "ADD",
+        "inputQuantityList": [
+          {
+            "epcClass": "urn:gdst:example.org:product:lot:class:solution.broodstock.lot1",
+            "quantity": 50.0,
+            "uom": "KGM"
+          }
+        ],
+        "outputQuantityList": [
+          {
+            "epcClass": "urn:gdst:example.org:product:lot:class:solution.fryling.lot1",
+            "quantity": 1000.0,
+            "uom": "KGM"
+          }
+        ],
+        "transformationID": "2f6b1c0e-7d3a-4c58-9b1e-6a0f4d2c8e51",
         "bizStep": "commissioning",
         "disposition": "active",
         "readPoint": {
