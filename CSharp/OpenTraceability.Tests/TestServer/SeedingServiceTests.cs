@@ -3,6 +3,7 @@ using System.IO;
 using System.Threading.Tasks;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json.Linq;
 using OpenTraceability.GDST;
 using OpenTraceability.GDST.Events;
 using OpenTraceability.Interfaces;
@@ -163,6 +164,50 @@ namespace OpenTraceability.Tests.TestServer
                 Assert.That(hatcheryEvent!.Products.Count(p => p.Type == EventProductType.Input), Is.EqualTo(1));
                 Assert.That(hatcheryEvent.Products.Count(p => p.Type == EventProductType.Output), Is.EqualTo(1));
                 Assert.That(GDSTEventProfileResolver.Resolve(hatcheryEvent, doc), Is.EqualTo(GDSTEventProfile.ImmatureHarvest));
+            }
+            finally
+            {
+                keepAlive.Close();
+            }
+        }
+
+        [Test]
+        [Category("UnitTest")]
+        public async Task SeedData_ServedMasterData_HasNoOwningPartyOrInformationProvider()
+        {
+            var (store, keepAlive) = NewStore();
+            try
+            {
+                var seeder = new SeedingService(new IngestionService(store), store);
+                await seeder.SeedFromDirectoryAsync(Path.Combine(AppContext.BaseDirectory, "SeedData"));
+
+                var service = new MasterDataService(store);
+                // The gdst-full manifest set: with every module allowed the minifier strips nothing,
+                // so the assertion sees exactly what the stored element carries.
+                var modules = new HashSet<GdstModule> { GdstModule.Seafood, GdstModule.Wildcaught, GdstModule.Aquaculture };
+                var types = new[] { VocabularyType.Location, VocabularyType.Tradeitem, VocabularyType.TradingParty };
+
+                foreach (string dataset in new[] { "gdst-full", "default" })
+                {
+                    foreach (VocabularyType type in types)
+                    {
+                        JArray elements = JArray.Parse(await service.GetMasterDataDefinitionsJsonAsync(dataset, type, modules));
+                        Assert.That(elements, Is.Not.Empty, $"{dataset} must serve {type} master data");
+                        foreach (JToken element in elements)
+                        {
+                            string id = element["globalLocationNumber"]?.ToString() ?? element["gtin"]?.ToString() ?? "?";
+                            Assert.That(element["cbvmda:owning_party"], Is.Null, $"{dataset} {type} {id} carries cbvmda:owning_party");
+                            Assert.That(element["cbvmda:informationProvider"], Is.Null, $"{dataset} {type} {id} carries cbvmda:informationProvider");
+                        }
+                    }
+                }
+
+                JArray locations = JArray.Parse(await service.GetMasterDataDefinitionsJsonAsync("gdst-full", VocabularyType.Location, modules));
+                bool hatcheryServed = locations.Any(l => string.Equals(
+                    l["globalLocationNumber"]?.ToString(),
+                    "urn:gdst:example.org:location:loc:solution.hatchery",
+                    StringComparison.OrdinalIgnoreCase));
+                Assert.That(hatcheryServed, Is.True, "the hatchery location must still be served");
             }
             finally
             {
