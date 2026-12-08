@@ -3,6 +3,10 @@ using System.IO;
 using System.Threading.Tasks;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using OpenTraceability.GDST;
+using OpenTraceability.GDST.Events;
+using OpenTraceability.Interfaces;
+using OpenTraceability.Models.Events;
 using OpenTraceability.Queries;
 using OpenTraceability.TestServer.Core.Data;
 using OpenTraceability.TestServer.Core.Models;
@@ -132,6 +136,37 @@ namespace OpenTraceability.Tests.TestServer
             {
                 keepAlive.Close();
                 Directory.Delete(root, recursive: true);
+            }
+        }
+
+        [Test]
+        [Category("UnitTest")]
+        public async Task SeedData_HatcheryEvent_IngestsAsTransformation()
+        {
+            var (store, keepAlive) = NewStore();
+            try
+            {
+                var seeder = new SeedingService(new IngestionService(store), store);
+                await seeder.SeedFromDirectoryAsync(Path.Combine(AppContext.BaseDirectory, "SeedData"));
+
+                EPCISQueryDocument doc = await store.QueryEventsAsync("gdst-full", new EPCISQueryParameters());
+                foreach (IVocabularyElement tradeItem in await store.GetMasterDataByTypeAsync("gdst-full", VocabularyType.Tradeitem))
+                {
+                    doc.MasterData.Add(tradeItem); // the resolver classifies by the products' master data
+                }
+
+                IEvent? hatcheryEvent = doc.Events.FirstOrDefault(e =>
+                    string.Equals(e.EventID?.ToString(), "urn:uuid:515e5838-d8e8-455b-9599-3b9ca47dc0e0", StringComparison.OrdinalIgnoreCase));
+
+                Assert.That(hatcheryEvent, Is.Not.Null, "the hatchery event must be in the gdst-full dataset");
+                Assert.That(hatcheryEvent, Is.TypeOf<GDSTTransformationEvent>(), "a GDST 2.0 immature harvest is a transformation");
+                Assert.That(hatcheryEvent!.Products.Count(p => p.Type == EventProductType.Input), Is.EqualTo(1));
+                Assert.That(hatcheryEvent.Products.Count(p => p.Type == EventProductType.Output), Is.EqualTo(1));
+                Assert.That(GDSTEventProfileResolver.Resolve(hatcheryEvent, doc), Is.EqualTo(GDSTEventProfile.ImmatureHarvest));
+            }
+            finally
+            {
+                keepAlive.Close();
             }
         }
     }
