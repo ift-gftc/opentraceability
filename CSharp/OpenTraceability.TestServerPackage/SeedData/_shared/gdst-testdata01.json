@@ -3,7 +3,7 @@
     "https://ref.gs1.org/standards/epcis/epcis-context.jsonld"
   ],
   "type": "EPCISDocument",
-  "creationDate": "2026-08-02T01:13:12.3204599+00:00",
+  "creationDate": "2026-12-09T15:54:04.1748813+00:00",
   "schemaVersion": "2.0",
   "epcisHeader": {
     "epcisMasterData": {
@@ -369,6 +369,13 @@
                   "id": "urn:gdst:kde#productClassification",
                   "attribute": {
                     "type": "gdst",
+                    "value": "seafood"
+                  }
+                },
+                {
+                  "id": "urn:gdst:kde#productClassification",
+                  "attribute": {
+                    "type": "gdst",
                     "value": "farmed"
                   }
                 },
@@ -382,6 +389,10 @@
                 {
                   "id": "urn:epcglobal:cbv:mda#descriptionShort",
                   "attribute": "Tuna Broodstock"
+                },
+                {
+                  "id": "urn:epcglobal:cbv:mda#tradeItemConditionCode",
+                  "attribute": "OTH"
                 },
                 {
                   "id": "urn:epcglobal:cbv:mda#speciesForFisheryStatisticsPurposesName",
@@ -567,9 +578,9 @@
     "eventList": [
       {
         "type": "ObjectEvent",
-        "eventTime": "2026-05-04T02:13:12.3205079+00:00",
+        "eventTime": "2026-09-10T16:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:42e43dd1-401c-41fa-8e3c-0285834f2cee",
+        "eventID": "urn:uuid:40b986a9-41f1-4db4-a2d8-3b171762da6b",
         "epcList": [],
         "action": "ADD",
         "bizStep": "commissioning",
@@ -599,7 +610,7 @@
                 "gdst:rfmoArea": "urn:gdst:rfmo:cecaf",
                 "gdst:satelliteTrackingAuthority": "sat-auth",
                 "gdst:subnationalPermitArea": "subnat-1",
-                "gdst:vesselTripDate": "2026-05-04T01:13:12.3205079+00:00"
+                "gdst:vesselTripDate": "2026-09-10T15:54:04.1749446+00:00"
               }
             ]
           },
@@ -636,9 +647,9 @@
       },
       {
         "type": "TransformationEvent",
-        "eventTime": "2026-05-04T03:13:12.3205079+00:00",
+        "eventTime": "2026-09-10T17:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:a5ad9d3b-5d30-4ac2-8f81-8b9a81cb894b",
+        "eventID": "urn:uuid:dc00e84c-2362-4992-b47e-bf1aff9fe701",
         "inputQuantityList": [
           {
             "epcClass": "urn:gdst:example.org:product:lot:class:solution.wildfish.lot1",
@@ -653,7 +664,7 @@
             "uom": "KGM"
           }
         ],
-        "transformationID": "af058f7c-f77b-4f6a-a66a-639b563b4852",
+        "transformationID": "1783f598-42ed-48fe-8b81-7e6bf9bdb80a",
         "bizStep": "commissioning",
         "disposition": "active",
         "readPoint": {
@@ -696,9 +707,9 @@
       },
       {
         "type": "ObjectEvent",
-        "eventTime": "2026-05-04T04:13:12.3205079+00:00",
+        "eventTime": "2026-09-10T18:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:92e39308-9b09-4a7e-8891-7f91ad142a4b",
+        "eventID": "urn:uuid:401c77fd-259a-464f-95a1-b562d0bd0f1a",
         "epcList": [],
         "action": "OBSERVE",
         "bizStep": "shipping",
@@ -766,9 +777,9 @@
       },
       {
         "type": "ObjectEvent",
-        "eventTime": "2026-05-04T05:13:12.3205079+00:00",
+        "eventTime": "2026-09-10T19:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:bdbbe50d-19a7-41fd-b1e6-63ae66f588e5",
+        "eventID": "urn:uuid:245604e4-dd2c-40e5-bebf-91626aad77df",
         "epcList": [],
         "action": "OBSERVE",
         "bizStep": "receiving",
@@ -835,9 +846,9 @@
       },
       {
         "type": "ObjectEvent",
-        "eventTime": "2026-05-04T06:13:12.3205079+00:00",
+        "eventTime": "2026-09-10T20:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:6b7c4659-a676-4fcc-9db9-7684fa16360b",
+        "eventID": "urn:uuid:cec0bcc7-3728-42dc-898e-42a3f45ec106",
         "epcList": [],
         "action": "OBSERVE",
         "bizStep": "receiving",
@@ -905,9 +916,9 @@
       },
       {
         "type": "ObjectEvent",
-        "eventTime": "2026-05-04T07:13:12.3205079+00:00",
+        "eventTime": "2026-09-10T21:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:714a2f47-a1a2-4337-9737-e6ceeb9d5ae8",
+        "eventID": "urn:uuid:e142239f-d9d2-4b00-a27b-3027e33cbb6a",
         "epcList": [],
         "action": "OBSERVE",
         "bizStep": "shipping",
@@ -960,9 +971,9 @@
       },
       {
         "type": "ObjectEvent",
-        "eventTime": "2026-05-04T08:13:12.3205079+00:00",
+        "eventTime": "2026-09-10T22:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:dc00222a-b849-4c9f-8ef4-56b5d7f443e6",
+        "eventID": "urn:uuid:0bf1d382-16c6-4317-b7a3-81f19d47045f",
         "epcList": [],
         "action": "OBSERVE",
         "bizStep": "receiving",
@@ -1014,9 +1025,9 @@
       },
       {
         "type": "ObjectEvent",
-        "eventTime": "2026-05-04T09:13:12.3205079+00:00",
+        "eventTime": "2026-09-10T23:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:5d9533ad-0d82-4d0a-80af-d1beb0d44734",
+        "eventID": "urn:uuid:f75ecc00-d47b-4833-bdba-662d92216143",
         "epcList": [],
         "action": "ADD",
         "bizStep": "commissioning",
@@ -1042,9 +1053,9 @@
       },
       {
         "type": "TransformationEvent",
-        "eventTime": "2026-05-04T10:13:12.3205079+00:00",
+        "eventTime": "2026-09-11T00:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:59ff11a8-3d1a-4c2b-8814-bf718e84d08a",
+        "eventID": "urn:uuid:808d19bd-c28b-4acc-93c4-ee655cbc99a2",
         "inputQuantityList": [
           {
             "epcClass": "urn:gdst:example.org:product:lot:class:solution.soy.lot1",
@@ -1059,7 +1070,7 @@
             "uom": "KGM"
           }
         ],
-        "transformationID": "40837075-7d93-4c68-8ca5-2784801fe70b",
+        "transformationID": "7ec02ee6-37d9-4b36-b9bd-798c0b2ea4c5",
         "bizStep": "commissioning",
         "disposition": "active",
         "readPoint": {
@@ -1070,7 +1081,6 @@
         },
         "ilmd": {
           "gdst:proteinSource": "soy",
-          "cbvmda:countryOfOrigin": "US",
           "cbvmda:certificationList": {
             "certification": [
               {
@@ -1091,13 +1101,14 @@
           }
         },
         "gdst:productOwner": "urn:gdst:example.org:party:solution.feedmill",
+        "gdst:humanWelfarePolicy": "3P audit",
         "cbvmda:informationProvider": "urn:gdst:example.org:party:solution.feedmill"
       },
       {
         "type": "ObjectEvent",
-        "eventTime": "2026-05-04T11:13:12.3205079+00:00",
+        "eventTime": "2026-09-11T01:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:b8543dfe-3a52-4e4b-a50d-05be15a33852",
+        "eventID": "urn:uuid:0c2a01c8-00d0-4be9-bbf8-aaba79cfc39f",
         "epcList": [],
         "action": "OBSERVE",
         "bizStep": "shipping",
@@ -1150,9 +1161,9 @@
       },
       {
         "type": "ObjectEvent",
-        "eventTime": "2026-05-04T12:13:12.3205079+00:00",
+        "eventTime": "2026-09-11T02:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:16587fbc-5b71-4361-8300-dfffba0e9991",
+        "eventID": "urn:uuid:a559d091-b18d-4201-b43c-f4133907a7d9",
         "epcList": [],
         "action": "OBSERVE",
         "bizStep": "receiving",
@@ -1203,10 +1214,56 @@
         "cbvmda:informationProvider": "urn:gdst:example.org:party:solution.fishfarm"
       },
       {
-        "type": "TransformationEvent",
-        "eventTime": "2026-05-04T13:13:12.3205079+00:00",
+        "type": "ObjectEvent",
+        "eventTime": "2026-09-11T03:24:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:515e5838-d8e8-455b-9599-3b9ca47dc0e0",
+        "eventID": "urn:uuid:e8c21611-67b1-4744-82ad-d9818163ab47",
+        "epcList": [],
+        "action": "ADD",
+        "bizStep": "commissioning",
+        "disposition": "active",
+        "readPoint": {
+          "id": "geo:37.7749,-122.4194"
+        },
+        "bizLocation": {
+          "id": "urn:gdst:example.org:location:loc:solution.hatchery"
+        },
+        "quantityList": [
+          {
+            "epcClass": "urn:gdst:example.org:product:lot:class:solution.broodstock.lot1",
+            "quantity": 50.0,
+            "uom": "KGM"
+          }
+        ],
+        "ilmd": {
+          "cbvmda:certificationList": {
+            "certification": [
+              {
+                "gdst:certificationType": "urn:gdst:certType:harvestCoC",
+                "certificationAgency": "CoC Agency",
+                "certificationStandard": "Generic Chain of Custody Standard",
+                "certificationValue": "abc123",
+                "certificationIdentification": "COC-0001"
+              },
+              {
+                "gdst:certificationType": "urn:gdst:certType:humanPolicy",
+                "certificationAgency": "Human Policy Agency",
+                "certificationStandard": "Human Welfare Policy Standard",
+                "certificationValue": "pqr678",
+                "certificationIdentification": "HUMN-0006"
+              }
+            ]
+          }
+        },
+        "gdst:productOwner": "urn:gdst:example.org:party:solution.hatchery",
+        "gdst:humanWelfarePolicy": "3p",
+        "cbvmda:informationProvider": "urn:gdst:example.org:party:solution.hatchery"
+      },
+      {
+        "type": "TransformationEvent",
+        "eventTime": "2026-09-11T03:54:04.1749446+00:00",
+        "eventTimeZoneOffset": "+00:00",
+        "eventID": "urn:uuid:00a8741e-a3ba-4532-a7fe-f761bb44b8f0",
         "inputQuantityList": [
           {
             "epcClass": "urn:gdst:example.org:product:lot:class:solution.broodstock.lot1",
@@ -1221,7 +1278,7 @@
             "uom": "KGM"
           }
         ],
-        "transformationID": "2f6b1c0e-7d3a-4c58-9b1e-6a0f4d2c8e51",
+        "transformationID": "24630e1b-1695-4c2d-badc-770ff475abb3",
         "bizStep": "commissioning",
         "disposition": "active",
         "readPoint": {
@@ -1230,13 +1287,6 @@
         "bizLocation": {
           "id": "urn:gdst:example.org:location:loc:solution.hatchery"
         },
-        "quantityList": [
-          {
-            "epcClass": "urn:gdst:example.org:product:lot:class:solution.fryling.lot1",
-            "quantity": 1000.0,
-            "uom": "KGM"
-          }
-        ],
         "ilmd": {
           "gdst:broodstockSource": "domestic",
           "cbvmda:productionMethodForFishAndSeafoodCode": "AQUACULTURE",
@@ -1272,9 +1322,9 @@
       },
       {
         "type": "ObjectEvent",
-        "eventTime": "2026-05-04T14:13:12.3205079+00:00",
+        "eventTime": "2026-09-11T04:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:c6fe9d4e-6354-4245-8897-39489ae5b87f",
+        "eventID": "urn:uuid:518db02a-8ba8-4dd0-9f25-6e585e384a82",
         "epcList": [],
         "action": "OBSERVE",
         "bizStep": "shipping",
@@ -1327,9 +1377,9 @@
       },
       {
         "type": "ObjectEvent",
-        "eventTime": "2026-05-04T15:13:12.3205079+00:00",
+        "eventTime": "2026-09-11T05:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:e9dc2875-8523-4daf-9b9d-b98567b4eebe",
+        "eventID": "urn:uuid:247940d1-b0fc-43ec-99ff-9a0ecc482467",
         "epcList": [],
         "action": "OBSERVE",
         "bizStep": "receiving",
@@ -1381,9 +1431,9 @@
       },
       {
         "type": "TransformationEvent",
-        "eventTime": "2026-05-04T16:13:12.3205079+00:00",
+        "eventTime": "2026-09-11T06:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:9a787281-ee4c-4c47-ac17-c04845b75df6",
+        "eventID": "urn:uuid:a68849d4-4c3a-4d9d-8f71-592411e7448c",
         "inputQuantityList": [
           {
             "epcClass": "urn:gdst:example.org:product:lot:class:solution.fryling.lot1",
@@ -1403,7 +1453,7 @@
             "uom": "KGM"
           }
         ],
-        "transformationID": "b254f418-93f0-40ff-a447-90372b88799e",
+        "transformationID": "5383bd2c-c66e-4ba6-9789-1314facc5a7a",
         "bizStep": "commissioning",
         "disposition": "active",
         "readPoint": {
@@ -1415,7 +1465,6 @@
         "ilmd": {
           "gdst:aquacultureMethod": "intensive ponds",
           "cbvmda:productionMethodForFishAndSeafoodCode": "AQUACULTURE",
-          "cbvmda:countryOfOrigin": "US",
           "cbvmda:certificationList": {
             "certification": [
               {
@@ -1455,9 +1504,9 @@
       },
       {
         "type": "ObjectEvent",
-        "eventTime": "2026-05-04T17:13:12.3205079+00:00",
+        "eventTime": "2026-09-11T07:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:33836d8f-5155-4e59-b88a-bd9d0342cd47",
+        "eventID": "urn:uuid:bcefb40e-a617-4692-a7b3-3bc82dd48292",
         "epcList": [],
         "action": "OBSERVE",
         "bizStep": "shipping",
@@ -1510,9 +1559,9 @@
       },
       {
         "type": "ObjectEvent",
-        "eventTime": "2026-05-04T18:13:12.3205079+00:00",
+        "eventTime": "2026-09-11T08:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:183e593a-4580-4c4f-bc26-77f52dfb39bd",
+        "eventID": "urn:uuid:d908c0e9-bfbb-405b-b784-60c22bd3d07a",
         "epcList": [],
         "action": "OBSERVE",
         "bizStep": "receiving",
@@ -1564,9 +1613,9 @@
       },
       {
         "type": "TransformationEvent",
-        "eventTime": "2026-05-04T19:13:12.3205079+00:00",
+        "eventTime": "2026-09-11T09:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:21a6bf09-22af-4446-b08f-d6f8abbad8a8",
+        "eventID": "urn:uuid:7e7cdd07-7e65-433b-b785-8e83e250b49b",
         "inputQuantityList": [
           {
             "epcClass": "urn:gdst:example.org:product:lot:class:solution.wildfish.lot2",
@@ -1581,7 +1630,7 @@
             "uom": "KGM"
           }
         ],
-        "transformationID": "ba535073-229f-49f2-a777-3574e2eba311",
+        "transformationID": "a47bf9f5-7b41-4bdb-8531-2bd47534585a",
         "bizStep": "commissioning",
         "disposition": "active",
         "readPoint": {
@@ -1612,13 +1661,14 @@
           }
         },
         "gdst:productOwner": "urn:gdst:example.org:party:solution.processor",
+        "gdst:humanWelfarePolicy": "3p",
         "cbvmda:informationProvider": "urn:gdst:example.org:party:solution.processor"
       },
       {
         "type": "TransformationEvent",
-        "eventTime": "2026-05-04T20:13:12.3205079+00:00",
+        "eventTime": "2026-09-11T10:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:5146e285-00a9-4c89-be38-85f0b53f2eb5",
+        "eventID": "urn:uuid:801307d4-5d88-4627-9b2b-bd295fbb928a",
         "inputQuantityList": [
           {
             "epcClass": "urn:gdst:example.org:product:lot:class:solution.farmedfish.lot1",
@@ -1633,7 +1683,7 @@
             "uom": "KGM"
           }
         ],
-        "transformationID": "e9b69f5a-6510-4df3-89e6-4e471295523f",
+        "transformationID": "4d273bc1-90d8-4ec2-9f8f-75379ef49556",
         "bizStep": "commissioning",
         "disposition": "active",
         "readPoint": {
@@ -1664,13 +1714,14 @@
           }
         },
         "gdst:productOwner": "urn:gdst:example.org:party:solution.processor",
+        "gdst:humanWelfarePolicy": "3p",
         "cbvmda:informationProvider": "urn:gdst:example.org:party:solution.processor"
       },
       {
         "type": "ObjectEvent",
-        "eventTime": "2026-05-04T21:13:12.3205079+00:00",
+        "eventTime": "2026-09-11T11:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:907f0d54-3e5e-4424-ae14-1472d8e4745b",
+        "eventID": "urn:uuid:19cbf10b-613b-48f6-9be2-1823159f1885",
         "epcList": [],
         "action": "DELETE",
         "bizStep": "destroying",
@@ -1693,9 +1744,9 @@
       },
       {
         "type": "AggregationEvent",
-        "eventTime": "2026-05-04T22:13:12.3205079+00:00",
+        "eventTime": "2026-09-11T12:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:d28e4a1b-d259-44f5-88f3-94027d3c4292",
+        "eventID": "urn:uuid:3c2264ad-fcdb-4865-8fff-fbbfd52a729f",
         "parentID": "urn:epc:id:sscc:08600031303.solution1",
         "childEPCs": [],
         "action": "ADD",
@@ -1735,9 +1786,9 @@
       },
       {
         "type": "ObjectEvent",
-        "eventTime": "2026-05-04T23:13:12.3205079+00:00",
+        "eventTime": "2026-09-11T13:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:036db109-8ca8-4542-869b-3d7b1e9513e4",
+        "eventID": "urn:uuid:9fd4d1d0-9aa4-4887-bd83-fa8a553ca88e",
         "epcList": [
           "urn:epc:id:sscc:08600031303.solution1"
         ],
@@ -1785,9 +1836,9 @@
       },
       {
         "type": "ObjectEvent",
-        "eventTime": "2026-05-05T00:13:12.3205079+00:00",
+        "eventTime": "2026-09-11T14:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:4775fb7f-94b6-4bdf-9237-5cc222fcdbd4",
+        "eventID": "urn:uuid:1b0c281a-da9b-419a-b5e9-85951c292ef7",
         "epcList": [
           "urn:epc:id:sscc:08600031303.solution1"
         ],
@@ -1834,9 +1885,9 @@
       },
       {
         "type": "AggregationEvent",
-        "eventTime": "2026-05-05T01:13:12.3205079+00:00",
+        "eventTime": "2026-09-11T15:54:04.1749446+00:00",
         "eventTimeZoneOffset": "+00:00",
-        "eventID": "urn:uuid:ae15333f-41d1-4683-8859-7f51eddcae88",
+        "eventID": "urn:uuid:3b71559e-01dc-431a-b6c4-8db809e4911c",
         "parentID": "urn:epc:id:sscc:08600031303.solution1",
         "childEPCs": [],
         "action": "DELETE",

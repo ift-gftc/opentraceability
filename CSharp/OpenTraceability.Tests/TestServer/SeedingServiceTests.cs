@@ -156,8 +156,12 @@ namespace OpenTraceability.Tests.TestServer
                     doc.MasterData.Add(tradeItem); // the resolver classifies by the products' master data
                 }
 
+                // The seed comes from the gdst-tools builder, which assigns fresh ids on every regeneration,
+                // so the event is located by what it is: the hatchery event that outputs the fryling lot.
                 IEvent? hatcheryEvent = doc.Events.FirstOrDefault(e =>
-                    string.Equals(e.EventID?.ToString(), "urn:uuid:515e5838-d8e8-455b-9599-3b9ca47dc0e0", StringComparison.OrdinalIgnoreCase));
+                    string.Equals(e.Location?.GLN?.ToString(), "urn:gdst:example.org:location:loc:solution.hatchery", StringComparison.OrdinalIgnoreCase)
+                    && e.Products.Any(p => p.Type == EventProductType.Output
+                        && string.Equals(p.EPC?.ToString(), "urn:gdst:example.org:product:lot:class:solution.fryling.lot1", StringComparison.OrdinalIgnoreCase)));
 
                 Assert.That(hatcheryEvent, Is.Not.Null, "the hatchery event must be in the gdst-full dataset");
                 Assert.That(hatcheryEvent, Is.TypeOf<GDSTTransformationEvent>(), "a GDST 2.0 immature harvest is a transformation");
