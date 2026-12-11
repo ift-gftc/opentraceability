@@ -162,7 +162,7 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
                         var propMapping = subMappedProperties[id];
                         if (propMapping != null)
                         {
-                            if (!TrySetValueType(jAtt["attribute"]?.ToString() ?? string.Empty, propMapping.Property, subObject))
+                            if (!TrySetValueType(InvariantNumber.ValueText(jAtt["attribute"]), propMapping.Property, subObject))
                             {
                                 object value = ReadKDEObject(jAtt, propMapping.Property.PropertyType);
                                 propMapping.Property.SetValue(subObject, value);
@@ -284,7 +284,7 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
                                 object o = ReadKDEObject(x, p.PropertyType);
                                 p.SetValue(value, o);
                             }
-                            else if (!TrySetValueType(x.ToString(), p, value))
+                            else if (!TrySetValueType(InvariantNumber.ValueText(x), p, value))
                             {
                                 throw new Exception($"Failed to set value type while reading KDE object. property = {p.Name}, type = {t.FullName}, json = {x.ToString()}");
                             }
@@ -322,7 +322,7 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
             }
             else if (p.PropertyType == typeof(double) || p.PropertyType == typeof(double?))
             {
-                double v = double.Parse(val);
+                double v = InvariantNumber.ParseDouble(val);
                 p.SetValue(o, v);
                 return true;
             }

@@ -13,7 +13,7 @@ namespace OpenTraceability.Utility
         {
             double roundedValue = number;
             string strVal = number.ToString("e12", CultureInfo.InvariantCulture);
-            roundedValue = System.Convert.ToDouble(strVal);
+            roundedValue = InvariantNumber.ParseDouble(strVal);
             return (roundedValue);
         }
 
@@ -25,7 +25,7 @@ namespace OpenTraceability.Utility
             }
             double? roundedValue = number;
             string strVal = number.Value.ToString("e12", CultureInfo.InvariantCulture);
-            roundedValue = System.Convert.ToDouble(strVal);
+            roundedValue = InvariantNumber.ParseDouble(strVal);
             return (roundedValue);
         }
     }

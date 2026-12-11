@@ -126,7 +126,7 @@ namespace OpenTraceability.Utility
             {
                 try
                 {
-                    double d = double.Parse(strValue);
+                    double d = InvariantNumber.ParseDouble(strValue);
                     return d;
                 }
                 catch (Exception ex)

@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json.Linq;
 using OpenTraceability.Interfaces;
+using OpenTraceability.Utility;
 using System;
 using System.Collections.Generic;
 using System.Xml.Linq;
@@ -59,7 +60,7 @@ namespace OpenTraceability.Models.Events.KDEs
 
         public void SetFromJson(JToken json)
         {
-            this.Value = json.ToString();
+            this.Value = InvariantNumber.ValueText(json);
         }
 
         public void SetFromXml(XElement xml)

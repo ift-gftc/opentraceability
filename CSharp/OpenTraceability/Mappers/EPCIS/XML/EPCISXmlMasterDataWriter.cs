@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json.Linq;
 using OpenTraceability.Interfaces;
+using OpenTraceability.Utility;
 using OpenTraceability.Models.Common;
 using OpenTraceability.Models.Events;
 using OpenTraceability.Models.Identifiers;
@@ -104,7 +105,7 @@ namespace OpenTraceability.Mappers.EPCIS.XML
                                 }
                                 else
                                 {
-                                    string? str = subObj.ToString();
+                                    string? str = InvariantNumber.ToText(subObj);
                                     if (str != null)
                                     {
                                         XElement xAtt = new XElement("attribute", new XAttribute("id", subID));
@@ -131,7 +132,7 @@ namespace OpenTraceability.Mappers.EPCIS.XML
                             }
                             else
                             {
-                                string? str = i.ToString();
+                                string? str = InvariantNumber.ToText(i);
                                 if (str != null)
                                 {
                                     xAtt.Value = str;
@@ -159,7 +160,7 @@ namespace OpenTraceability.Mappers.EPCIS.XML
                     }
                     else
                     {
-                        string? str = o.ToString();
+                        string? str = InvariantNumber.ToText(o);
                         if (str != null)
                         {
                             XElement xAtt = new XElement("attribute", new XAttribute("id", id));
@@ -200,7 +201,7 @@ namespace OpenTraceability.Mappers.EPCIS.XML
                         }
                         else
                         {
-                            string? str = value.ToString();
+                            string? str = InvariantNumber.ToText(value);
                             if (str != null)
                             {
                                 xchild.Value = str;

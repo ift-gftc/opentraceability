@@ -410,7 +410,7 @@ namespace OpenTraceability.Mappers
 
                 if (mappingProp.IsRepeating && !(json is JArray))
                 {
-                    string v = json.ToString();
+                    string v = InvariantNumber.ValueText(json);
                     if (!string.IsNullOrWhiteSpace(v))
                     {
                         object? o = ReadObjectFromString(v, itemType);
@@ -431,7 +431,7 @@ namespace OpenTraceability.Mappers
                             }
                             else
                             {
-                                object? o = ReadObjectFromString(j.ToString(), itemType);
+                                object? o = ReadObjectFromString(InvariantNumber.ValueText(j), itemType);
                                 list.Add(o);
                             }
                         }
@@ -453,7 +453,7 @@ namespace OpenTraceability.Mappers
             }
             else
             {
-                string v = json.ToString();
+                string v = InvariantNumber.ValueText(json);
                 if (!string.IsNullOrWhiteSpace(v))
                 {
                     object? o = ReadObjectFromString(v, mappingProp.Property.PropertyType);
@@ -483,7 +483,7 @@ namespace OpenTraceability.Mappers
                 }
                 else if (t == typeof(double) || t == typeof(double?))
                 {
-                    double v = double.Parse(value);
+                    double v = InvariantNumber.ParseDouble(value);
                     return v;
                 }
                 else if (t == typeof(Uri))

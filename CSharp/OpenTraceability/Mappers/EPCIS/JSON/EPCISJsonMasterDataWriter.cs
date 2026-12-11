@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json.Linq;
 using OpenTraceability.Interfaces;
+using OpenTraceability.Utility;
 using OpenTraceability.Models.Common;
 using OpenTraceability.Models.Events;
 using OpenTraceability.Utility.Attributes;
@@ -92,7 +93,7 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
                                 if (subObj.GetType() == typeof(List<LanguageString>))
                                 {
                                     List<LanguageString> l = (List<LanguageString>)subObj;
-                                    string? str = l.FirstOrDefault()?.Value;
+                                    string? str = InvariantNumber.ToText(l.FirstOrDefault()?.Value);
                                     if (str != null)
                                     {
                                         JObject jAttribute = new JObject(new JProperty("id", subID), new JProperty("attribute", str));
@@ -101,7 +102,7 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
                                 }
                                 else
                                 {
-                                    string? str = subObj.ToString();
+                                    string? str = InvariantNumber.ToText(subObj);
                                     if (str != null)
                                     {
                                         JObject jAttribute = new JObject(new JProperty("id", subID), new JProperty("attribute", str));
@@ -141,7 +142,7 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
                     else if (o.GetType() == typeof(List<LanguageString>))
                     {
                         List<LanguageString> l = (List<LanguageString>)o;
-                        string? str = l.FirstOrDefault()?.Value;
+                        string? str = InvariantNumber.ToText(l.FirstOrDefault()?.Value);
                         if (str != null)
                         {
                             JObject jAttribute = new JObject(new JProperty("id", id), new JProperty("attribute", str));
@@ -150,7 +151,7 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
                     }
                     else
                     {
-                        string? str = o.ToString();
+                        string? str = InvariantNumber.ToText(o);
                         if (str != null)
                         {
                             JObject jAttribute = new JObject(new JProperty("id", id), new JProperty("attribute", str));
@@ -213,7 +214,7 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
                         }
                         else
                         {
-                            string? str = value.ToString();
+                            string? str = InvariantNumber.ToText(value);
                             if (str != null)
                             {
                                 j[name] = str;

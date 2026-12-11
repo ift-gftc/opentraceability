@@ -283,7 +283,7 @@ namespace OpenTraceability.Mappers.EPCIS.XML
             }
             else if (p.PropertyType == typeof(double) || p.PropertyType == typeof(double?))
             {
-                double v = double.Parse(val);
+                double v = InvariantNumber.ParseDouble(val);
                 p.SetValue(o, v);
                 return true;
             }
