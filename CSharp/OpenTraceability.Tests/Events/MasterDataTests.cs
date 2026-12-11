@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json.Linq;
+using System.Reflection;
 using NUnit.Framework.Internal;
 using OpenTraceability.GDST.MasterData;
 using OpenTraceability.Interfaces;
@@ -242,6 +243,50 @@ namespace OpenTraceability.Tests.Events
             // Assert
             Assert.That(locAfter.GeoLocation, Is.EqualTo(locBefore.GeoLocation), "The geoLocation attribute string should round-trip verbatim.");
             Assert.That(locAfter.GeoFence, Is.EqualTo(locBefore.GeoFence), "The geoFence attribute string should round-trip verbatim.");
+        }
+
+        [Test]
+        public void Tradeitem_OwningPartyAndInformationProvider_AreMarkedObsolete()
+        {
+            AssertPartyPropertiesAreObsolete(typeof(Tradeitem));
+        }
+
+        [Test]
+        public void Location_OwningPartyAndInformationProvider_AreMarkedObsolete()
+        {
+            AssertPartyPropertiesAreObsolete(typeof(Location));
+
+            // GDSTLocation inherits the two properties, so the deprecation reaches the GDST subclass too.
+            PropertyInfo? inherited = typeof(GDSTLocation).GetProperty("OwningParty");
+            Assert.That(inherited?.DeclaringType, Is.EqualTo(typeof(Location)));
+        }
+
+        [Test]
+        public void TradingParty_OwningPartyAndInformationProvider_AreMarkedObsolete()
+        {
+            AssertPartyPropertiesAreObsolete(typeof(TradingParty));
+        }
+
+        /// <summary>
+        /// GDST 2.0 master data no longer carries owning party or information provider; the event KDEs
+        /// gdst:productOwner and cbvmda:informationProvider replace them. The properties stay for
+        /// compatibility, marked obsolete with a message that names the replacement.
+        /// </summary>
+        private static void AssertPartyPropertiesAreObsolete(Type type)
+        {
+            PropertyInfo? owningParty = type.GetProperty("OwningParty");
+            PropertyInfo? informationProvider = type.GetProperty("InformationProvider");
+            Assert.That(owningParty, Is.Not.Null, $"{type.Name}.OwningParty must still exist (deprecated, not deleted)");
+            Assert.That(informationProvider, Is.Not.Null, $"{type.Name}.InformationProvider must still exist (deprecated, not deleted)");
+
+            ObsoleteAttribute? owningPartyObsolete = owningParty!.GetCustomAttribute<ObsoleteAttribute>();
+            ObsoleteAttribute? informationProviderObsolete = informationProvider!.GetCustomAttribute<ObsoleteAttribute>();
+            Assert.That(owningPartyObsolete, Is.Not.Null, $"{type.Name}.OwningParty must be marked [Obsolete]");
+            Assert.That(informationProviderObsolete, Is.Not.Null, $"{type.Name}.InformationProvider must be marked [Obsolete]");
+            Assert.That(owningPartyObsolete!.Message, Does.Contain("gdst:productOwner"));
+            Assert.That(informationProviderObsolete!.Message, Does.Contain("cbvmda:informationProvider"));
+            Assert.That(owningPartyObsolete.IsError, Is.False, "a deprecation warns, it does not break consumers");
+            Assert.That(informationProviderObsolete.IsError, Is.False, "a deprecation warns, it does not break consumers");
         }
 
         /// <summary>

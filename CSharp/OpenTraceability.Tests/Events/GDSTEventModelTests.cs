@@ -37,6 +37,7 @@ namespace OpenTraceability.Tests.Events
 
         private const string WildProduct = "urn:gdst:test:product:class:wild.tuna";
         private const string DevelopingProduct = "urn:gdst:test:product:class:developing.salmon";
+        private const string BroodstockProduct = "urn:gdst:test:product:class:broodstock.salmon";
         private const string FeedProduct = "urn:gdst:test:product:class:feed.formula";
         private const string MatureProduct = "urn:gdst:test:product:class:mature.salmon";
         private const string ProcessedProduct = "urn:gdst:test:product:class:processed.fillet";
@@ -97,6 +98,29 @@ namespace OpenTraceability.Tests.Events
             Assert.That(GDSTEventProfileResolver.Resolve(doc.Events[1], doc), Is.EqualTo(GDSTEventProfile.TransshipmentShipping));
             Assert.That(GDSTEventProfileResolver.Resolve(doc.Events[2], doc), Is.EqualTo(GDSTEventProfile.Landing));
             Assert.That(GDSTEventProfileResolver.Resolve(doc.Events[3], doc), Is.EqualTo(GDSTEventProfile.FeedProcessing));
+            Assert.That(GDSTEventProfileResolver.Resolve(doc.Events[4], doc), Is.EqualTo(GDSTEventProfile.ImmatureHarvest));
+        }
+
+        [Test]
+        public void ImmatureHarvest_TransformationWithDevelopingOutput_ResolvesToImmatureHarvest()
+        {
+            EPCISDocument doc = BuildBaseDocument();
+            GDSTTransformationEvent evt = BuildImmatureHarvestEvent();
+            doc.Events.Add(evt);
+
+            Assert.That(GDSTEventProfileResolver.Resolve(evt, doc), Is.EqualTo(GDSTEventProfile.ImmatureHarvest));
+        }
+
+        [Test]
+        public void ImmatureHarvest_CommissionWithDevelopingProduct_ResolvesToUnknown()
+        {
+            EPCISDocument doc = BuildBaseDocument();
+            var evt = new GDSTCommissionEvent();
+            ApplyCommonFields(evt, "developing-commission", Hatchery);
+            evt.AddProduct(BuildProduct(DevelopingProduct, "developing-lot", EventProductType.Reference, 75));
+            doc.Events.Add(evt);
+
+            Assert.That(GDSTEventProfileResolver.Resolve(evt, doc), Is.EqualTo(GDSTEventProfile.Unknown));
         }
 
         [Test]
@@ -229,36 +253,50 @@ namespace OpenTraceability.Tests.Events
         {
             return new ProfileRoundTripCase(
                 nameof(GDSTEventProfile.ImmatureHarvest),
-                typeof(GDSTCommissionEvent),
+                typeof(GDSTTransformationEvent),
                 GDSTEventProfile.ImmatureHarvest,
                 new[] { HarvestCert, HumanPolicy, LegalAuth },
                 () =>
                 {
                     EPCISDocument doc = BuildBaseDocument();
-                    var evt = new GDSTCommissionEvent
-                    {
-                        ProductOwner = new PGLN(ProductOwner),
-                        HumanWelfarePolicy = "internal policy",
-                        ILMD = new GDSTILMD
-                        {
-                            BroodstockSource = "domestic",
-                            ProductionMethodForFishAndSeafoodCode = "AQUACULTURE",
-                            LotNumber = "IMMATURE-LOT-1"
-                        }
-                    };
-                    ApplyCommonFields(evt, "immature-harvest", Hatchery);
+                    GDSTTransformationEvent evt = BuildImmatureHarvestEvent();
                     evt.CertificationList = BuildCertificationList(HarvestCert, HumanPolicy, LegalAuth);
-                    evt.AddProduct(BuildProduct(DevelopingProduct, "immature-lot", EventProductType.Reference, 75));
                     doc.Events.Add(evt);
                     return doc;
                 },
                 evt =>
                 {
-                    var gdstEvent = AssertEventType<GDSTCommissionEvent>(evt);
+                    var gdstEvent = AssertEventType<GDSTTransformationEvent>(evt);
+                    Assert.That(gdstEvent.ProductOwner?.ToString(), Is.EqualTo(ProductOwner));
                     Assert.That(gdstEvent.HumanWelfarePolicy, Is.EqualTo("internal policy"));
                     Assert.That(gdstEvent.ILMD?.BroodstockSource, Is.EqualTo("domestic"));
                     Assert.That(gdstEvent.ILMD?.ProductionMethodForFishAndSeafoodCode, Is.EqualTo("AQUACULTURE"));
+                    Assert.That(gdstEvent.Products.Count(p => p.Type == EventProductType.Input), Is.EqualTo(1));
+                    Assert.That(gdstEvent.Products.Count(p => p.Type == EventProductType.Output), Is.EqualTo(1));
                 });
+        }
+
+        /// <summary>
+        /// A GDST 2.0 immature harvest is a transformation at the hatchery: a broodstock input lot
+        /// becomes a developing output lot. Shared by the resolver test and the JSON-LD round trip case.
+        /// </summary>
+        private static GDSTTransformationEvent BuildImmatureHarvestEvent()
+        {
+            var evt = new GDSTTransformationEvent
+            {
+                ProductOwner = new PGLN(ProductOwner),
+                HumanWelfarePolicy = "internal policy",
+                ILMD = new GDSTILMD
+                {
+                    BroodstockSource = "domestic",
+                    ProductionMethodForFishAndSeafoodCode = "AQUACULTURE",
+                    LotNumber = "IMMATURE-LOT-1"
+                }
+            };
+            ApplyCommonFields(evt, "immature-harvest", Hatchery);
+            evt.AddProduct(BuildProduct(BroodstockProduct, "immature-harvest-input", EventProductType.Input, 50));
+            evt.AddProduct(BuildProduct(DevelopingProduct, "immature-harvest-output", EventProductType.Output, 75));
+            return evt;
         }
 
         private static ProfileRoundTripCase BuildAggregationCase()
@@ -693,6 +731,7 @@ namespace OpenTraceability.Tests.Events
 
             AddTradeItem(doc, WildProduct, "WildCaught");
             AddTradeItem(doc, DevelopingProduct, "Developing");
+            AddTradeItem(doc, BroodstockProduct, "Farmed", "Live");
             AddTradeItem(doc, FeedProduct, "Feed");
             AddTradeItem(doc, MatureProduct, "Mature");
             AddTradeItem(doc, ProcessedProduct, "Processed");
@@ -925,6 +964,11 @@ namespace OpenTraceability.Tests.Events
             const string wildProductLotTwo = "urn:gdst:example.org:product:lot:class:fisherman01.tuna.lot2";
             const string feedProduct = "urn:gdst:example.org:product:class:feedmill.1";
             const string feedProductLot = "urn:gdst:example.org:product:lot:class:feedmill.1.lot3";
+            const string broodstockProduct = "urn:gdst:example.org:product:class:hatchery.broodstock";
+            const string broodstockProductLot = "urn:gdst:example.org:product:lot:class:hatchery.broodstock.lot1";
+            const string frylingProduct = "urn:gdst:example.org:product:class:hatchery.fryling";
+            const string frylingProductLot = "urn:gdst:example.org:product:lot:class:hatchery.fryling.lot1";
+            const string hatchery = "urn:gdst:example.org:location:loc:hatchery.1";
             const string vesselOne = "urn:gdst:example.org:location:loc:vessel.1";
             const string vesselTwo = "urn:gdst:example.org:location:loc:vessel.2";
             const string landFacility = "urn:gdst:example.org:location:loc:processor.plant1";
@@ -946,9 +990,28 @@ namespace OpenTraceability.Tests.Events
                     new GDSTClassification { Type = "GDST", Value = "Feed" }
                 }
             });
+            doc.MasterData.Add(new GDSTTradeItem
+            {
+                GTIN = new GTIN(broodstockProduct),
+                ProductClassification =
+                {
+                    new GDSTClassification { Type = "GDST", Value = "Farmed" },
+                    new GDSTClassification { Type = "GDST", Value = "Live" }
+                }
+            });
+            doc.MasterData.Add(new GDSTTradeItem
+            {
+                GTIN = new GTIN(frylingProduct),
+                ProductClassification =
+                {
+                    new GDSTClassification { Type = "GDST", Value = "Developing" }
+                }
+            });
             doc.MasterData.Add(BuildLocation(vesselOne, "Vessel"));
             doc.MasterData.Add(BuildLocation(vesselTwo, "Vessel"));
             doc.MasterData.Add(BuildLocation(landFacility, "Land Facility"));
+            doc.MasterData.Add(BuildLocation(hatchery, "Land Facility"));
+
 
             var fishing = new GDSTCommissionEvent();
             fishing.AddProduct(new EventProduct(new EPC(wildProductLotOne))
@@ -980,6 +1043,22 @@ namespace OpenTraceability.Tests.Events
                 Quantity = new Measurement(5, "KGM")
             });
             doc.Events.Add(feedProcessing);
+
+            var immatureHarvest = new GDSTTransformationEvent
+            {
+                Location = new EventLocation(new GLN(hatchery))
+            };
+            immatureHarvest.AddProduct(new EventProduct(new EPC(broodstockProductLot))
+            {
+                Type = EventProductType.Input,
+                Quantity = new Measurement(2, "KGM")
+            });
+            immatureHarvest.AddProduct(new EventProduct(new EPC(frylingProductLot))
+            {
+                Type = EventProductType.Output,
+                Quantity = new Measurement(2, "KGM")
+            });
+            doc.Events.Add(immatureHarvest);
 
             return doc;
         }

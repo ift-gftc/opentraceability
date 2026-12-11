@@ -9,6 +9,10 @@ namespace OpenTraceability.GDST
     {
         Unknown = 0,
         Fishing,
+        /// <summary>
+        /// GDST 2.0 immature harvest: a <see cref="Events.GDSTTransformationEvent"/> at the hatchery whose
+        /// output product is classified <c>developing</c> (eggs, larvae, fry, juveniles, smolt). Not an ObjectEvent.
+        /// </summary>
         ImmatureHarvest,
         Aggregation,
         Disaggregation,
@@ -37,11 +41,6 @@ namespace OpenTraceability.GDST
                 if (HasProductClassification(evt, doc, "wildCaught"))
                 {
                     return GDSTEventProfile.Fishing;
-                }
-
-                if (HasProductClassification(evt, doc, "developing"))
-                {
-                    return GDSTEventProfile.ImmatureHarvest;
                 }
 
                 return GDSTEventProfile.Unknown;
@@ -107,6 +106,13 @@ namespace OpenTraceability.GDST
                 if (HasProductClassification(evt, doc, "feed", EventProductType.Output))
                 {
                     return GDSTEventProfile.FeedProcessing;
+                }
+
+                // Immature harvest: feed, developing and mature are all output-classified aquaculture
+                // profiles and take precedence over the same-GTIN commingling rule below.
+                if (HasProductClassification(evt, doc, "developing", EventProductType.Output))
+                {
+                    return GDSTEventProfile.ImmatureHarvest;
                 }
 
                 if (HasProductClassification(evt, doc, "mature", EventProductType.Output))
