@@ -484,6 +484,10 @@ namespace OpenTraceability.Mappers
                     return "+" + timespan.TotalHours.ToString("#00") + ":" + timespan.Minutes.ToString("00");
                 }
             }
+            else if (obj is double d)
+            {
+                return InvariantNumber.ToText(d);
+            }
             else
             {
                 return obj.ToString() ?? string.Empty;
@@ -501,7 +505,7 @@ namespace OpenTraceability.Mappers
                     EventProduct product = new EventProduct(epc);
                     product.Type = mappingProp.ProductType;
 
-                    double quantity = double.Parse(xQuantity.Element("quantity")?.Value ?? string.Empty);
+                    double quantity = InvariantNumber.ParseDouble(xQuantity.Element("quantity")?.Value ?? string.Empty);
                     string uom = xQuantity.Element("uom")?.Value ?? "EA";
                     product.Quantity = new Measurement(quantity, uom);
 
@@ -606,7 +610,7 @@ namespace OpenTraceability.Mappers
             }
             else if (t == typeof(double) || t == typeof(double?))
             {
-                double v = double.Parse(value);
+                double v = InvariantNumber.ParseDouble(value);
                 return v;
             }
             else if (t == typeof(Uri))

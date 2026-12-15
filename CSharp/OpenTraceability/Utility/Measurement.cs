@@ -30,7 +30,7 @@ namespace OpenTraceability.Utility
 
         public Measurement(XElement xmlElement)
         {
-            Value = double.Parse(xmlElement.Attribute("Value")?.Value ?? string.Empty);
+            Value = InvariantNumber.ParseDouble(xmlElement.Attribute("Value")?.Value ?? string.Empty);
             UoM = UOM.ParseFromName(xmlElement.Attribute("UoM")?.Value ?? string.Empty);
         }
 
@@ -149,7 +149,7 @@ namespace OpenTraceability.Utility
         {
             try
             {
-                string str = this.Value.ToString();
+                string str = InvariantNumber.ToText(this.Value);
                 str += " " + this.UoM.UNCode;
                 return str;
             }
@@ -164,7 +164,7 @@ namespace OpenTraceability.Utility
         {
             try
             {
-                string str = this.Value.ToString();
+                string str = InvariantNumber.ToText(this.Value);
                 str += " " + this.UoM.Abbreviation;
                 return str;
             }
@@ -221,7 +221,7 @@ namespace OpenTraceability.Utility
 
                 List<UOM> uoms = UOMS.List;
 
-                double dblValue = double.Parse(numberStr);
+                double dblValue = InvariantNumber.ParseDouble(numberStr);
                 UOM? uom = UOMS.GetUOMFromUNCode(uomStr);
                 if (uom == null)
                 {
