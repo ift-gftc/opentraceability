@@ -173,6 +173,9 @@ namespace OpenTraceability.Mappers.EPCIS.XML
                 XElement? xHeader = OpenTraceabilityXmlMapper.ToXml(xname, doc.Header, doc.EPCISVersion.Value);
                 if (xHeader != null)
                 {
+                    // The model always has a contact; the SBDH schema rejects an empty ContactInformation.
+                    xHeader.Descendants(Constants.SBDH_XNAMESPACE + "ContactInformation").Where(x => !x.HasElements).Remove();
+
                     xDoc.Root.Add(new XElement("EPCISHeader", xHeader));
                 }
             }

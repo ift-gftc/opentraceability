@@ -102,16 +102,27 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
             }
 
             // read header information
-            document.Header = new Models.Common.StandardBusinessDocumentHeader();
+            string sender = json["sender"]?.ToString() ?? string.Empty;
+            string receiver = json["receiver"]?.ToString() ?? string.Empty;
+            string instanceIdentifier = json["instanceIdentifier"]?.ToString() ?? string.Empty;
+            if (sender != string.Empty || receiver != string.Empty || instanceIdentifier != string.Empty)
+            {
+                document.Header = new Models.Common.StandardBusinessDocumentHeader();
+                document.Header.HeaderVersion = "1.0";
 
-            document.Header.Sender = new Models.Common.SBDHOrganization();
-            document.Header.Sender.Identifier = json["sender"]?.ToString() ?? string.Empty;
+                document.Header.Sender = new Models.Common.SBDHOrganization();
+                document.Header.Sender.Identifier = sender;
 
-            document.Header.Receiver = new Models.Common.SBDHOrganization();
-            document.Header.Receiver.Identifier = json["receiver"]?.ToString() ?? string.Empty;
+                document.Header.Receiver = new Models.Common.SBDHOrganization();
+                document.Header.Receiver.Identifier = receiver;
 
-            document.Header.DocumentIdentification = new Models.Common.SBDHDocumentIdentification();
-            document.Header.DocumentIdentification.InstanceIdentifier = json["instanceIdentifier"]?.ToString() ?? string.Empty;
+                document.Header.DocumentIdentification = new Models.Common.SBDHDocumentIdentification();
+                document.Header.DocumentIdentification.Standard = "GS1";
+                document.Header.DocumentIdentification.TypeVersion = "3.0";
+                document.Header.DocumentIdentification.InstanceIdentifier = instanceIdentifier;
+                document.Header.DocumentIdentification.Type = "Events";
+                document.Header.DocumentIdentification.CreationDateAndTime = document.CreationDate;
+            }
 
             return (document, json);
         }
