@@ -20,6 +20,32 @@ In version 1.5, the OpenTraceability C# project was updated to have the Diagnost
 - Added in the Digital Link JSON schema with support call this package from the C# packages (Java support coming soon).
 - Added in deployment of diagnostics tool to docker hub.
 
+### Version 2.0
+Version 2.0 moves the OpenTraceability C# packages from GDST 1.2 to GDST 2.0. The event models were rewritten for the GDST 2.0 event profiles, and reading and writing EPCIS documents is faster and stricter. Version 2.0 is in prerelease on NuGet.
+
+Changes that may require updates when moving from 1.x:
+- GDST event classes follow the GDST 2.0 profiles. The GDST 1.2 classes are removed: fishing, transshipment and landing are now commissioning, shipping/receiving and receiving events, and immature harvest is a transformation event.
+- GDST events no longer set a default disposition.
+- Owning party and information provider on master data are deprecated.
+- `LocationMasterData` no longer has `geoFence`; address or geo is required only for land facilities, and `gs1:GeoShape` is accepted in geo.
+- The `LE` query parameters are obsolete, because EPCIS 2.0 does not support them.
+- XML schema validation fails when it cannot run (for example, without access to the GS1 schemas) instead of accepting the document.
+- A document read from JSON-LD without sender, receiver and instance identifier has no header (`Header` is `null`).
+
+New:
+- The GDST 2.0 OpenAPI definition, and validation of location master data against it.
+- An event hash generator following the EPCIS 2.0 standard.
+- Support for the latest Digital Link linksets, keeping the earlier resolution.
+- Custom headers on Digital Link, master data and EPCIS queries without changing the HTTP client defaults.
+- JSON schema errors name the field that failed, with a limit on the number of errors reported.
+- A test traceability server package and Docker image, and a benchmark project.
+
+Fixes:
+- Reading and writing large documents is 2.3 to 4.7 times faster.
+- Numbers are read and written the same way on every machine culture.
+- Extension fields, headers and repeated fields are no longer lost when converting between XML and JSON-LD.
+- XML schema validation can no longer be skipped with a DOCTYPE or after one hour of uptime.
+
 ## Current Supported Programming Languages / Frameworks
 We currently support the following:
 - C#
