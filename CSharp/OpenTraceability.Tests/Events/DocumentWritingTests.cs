@@ -35,5 +35,68 @@ namespace OpenTraceability.Tests.Events
             Assert.That(x.Descendants(sbdh + "Receiver").Elements(sbdh + "Identifier").Single().Value, Is.EqualTo("urn:epc:id:sgln:5012345.00001.0"));
             Assert.That(x.Descendants(sbdh + "InstanceIdentifier").Single().Value, Is.EqualTo("1234567890"));
         }
+
+        private static readonly XNamespace Rail = "urn:gs1:epcisapp:rail";
+
+        private static string AllMessages(Exception ex)
+        {
+            var messages = new List<string>();
+            for (Exception? e = ex; e != null; e = e.InnerException) messages.Add(e.Message);
+            return string.Join(" | ", messages);
+        }
+
+        [Test]
+        public void WriteXml_ListOfObjectsExtension_KeepsEveryItemWithItsValues()
+        {
+            EPCISDocument doc = ReadJsonLd("Example-TransactionEvents-2020_07_03y.jsonld");
+            doc.Header = null;
+
+            XDocument x = XDocument.Parse(OpenTraceabilityMappers.EPCISDocument.XML.Map(doc, checkSchema: false));
+
+            List<XElement> vehicles = x.Descendants(Rail + "vehicle").ToList();
+            Assert.That(vehicles.Select(v => v.Element(Rail + "vehicleAxleCount")?.Value), Is.EqualTo(new[] { "4", "4", "4" }));
+            Assert.That(vehicles.Select(v => v.Element(Rail + "vehiclePosition")?.Value), Is.EqualTo(new[] { "1", "2", "3" }));
+        }
+
+        [Test]
+        public void WriteXml_ListOfObjectsExtension_ReadsBackEveryItem()
+        {
+            EPCISDocument doc = ReadJsonLd("Example-TransactionEvents-2020_07_03y.jsonld");
+            doc.Header = null;
+
+            string xml = OpenTraceabilityMappers.EPCISDocument.XML.Map(doc, checkSchema: true);
+            EPCISDocument back = OpenTraceabilityMappers.EPCISDocument.XML.Map(xml);
+
+            var vehicles = back.Events.SelectMany(e => e.KDEs).Where(k => k.Namespace == Rail.NamespaceName && k.Name == "vehicle").ToList();
+            Assert.That(vehicles, Has.Count.EqualTo(3));
+            Assert.That(vehicles.All(k => k.GetXml()?.Element(Rail + "vehiclePosition") != null), Is.True);
+        }
+
+        [Test]
+        public void WriteXml_ExtensionKeyWithUnknownPrefix_FailsNamingTheFieldAndTheKey()
+        {
+            string text = OpenTraceabilityTests.ReadTestData("Example-TransactionEvents-2020_07_03y.jsonld");
+            int i = text.IndexOf("\"rail:vehiclePosition\"");
+            text = text.Substring(0, i) + "\"zzz:vehiclePosition\"" + text.Substring(i + "\"rail:vehiclePosition\"".Length);
+            EPCISDocument doc = OpenTraceabilityMappers.EPCISDocument.JSON.Map(text);
+            doc.Header = null;
+
+            Exception ex = Assert.Catch(() => OpenTraceabilityMappers.EPCISDocument.XML.Map(doc, checkSchema: false));
+
+            Assert.That(AllMessages(ex), Does.Contain("field vehicle ").And.Contain("'zzz:vehiclePosition'"));
+        }
+
+        [Test]
+        public void WriteXml_AllPossibleFieldsSample_PassesTheSchema()
+        {
+            EPCISDocument doc = ReadJsonLd("object_event_all_possible_fields.jsonld");
+            doc.Header = null;
+
+            XDocument x = XDocument.Parse(OpenTraceabilityMappers.EPCISDocument.XML.Map(doc, checkSchema: true));
+
+            XNamespace ext1 = "http://example.com/ext1/";
+            XNamespace ext2 = "http://example.com/ext2/";
+            Assert.That(x.Descendants(ext1 + "object").Elements(ext2 + "string").Any(), Is.True);
+        }
     }
 }

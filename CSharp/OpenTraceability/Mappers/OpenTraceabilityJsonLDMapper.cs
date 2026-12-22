@@ -559,7 +559,9 @@ namespace OpenTraceability.Mappers
             IEventKDE kde;
             if (json is JObject || json is JArray)
             {
-                kde = new EventKDEObject(ns, name);
+                EventKDEObject kdeObject = new EventKDEObject(ns, name);
+                kdeObject.SetJsonNamespaces(namespaces);
+                kde = kdeObject;
             }
             else
             {
