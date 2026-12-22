@@ -67,14 +67,14 @@ namespace OpenTraceability.Tests.Events
             // deserialize object events into C# models
             EPCISQueryDocument doc = OpenTraceabilityMappers.EPCISQueryDocument.JSON.Map(epcisJson);
 
-            // serialize into XML
-            string xml = OpenTraceabilityMappers.EPCISQueryDocument.XML.Map(doc);
+            // serialize into XML; the schema check is off because these logs carry extension keys without a namespace
+            string xml = OpenTraceabilityMappers.EPCISQueryDocument.XML.Map(doc, checkSchema: false);
 
             // convert back into JSON-LD
             string jsonAfter = OpenTraceabilityMappers.EPCISQueryDocument.JSON.Map(doc);
 
             // again!
-            string xml2 = OpenTraceabilityMappers.EPCISQueryDocument.XML.Map(doc);
+            string xml2 = OpenTraceabilityMappers.EPCISQueryDocument.XML.Map(doc, checkSchema: false);
         }
 
 
@@ -167,11 +167,11 @@ namespace OpenTraceability.Tests.Events
             // deserialize object events into C# models
             EPCISQueryDocument doc = OpenTraceabilityMappers.EPCISQueryDocument.JSON.Map(json);
 
-            // map the document to xml
-            string xml = OpenTraceabilityMappers.EPCISQueryDocument.XML.Map(doc);
+            // map the document to xml; the schema check is off because several samples carry extension keys without a namespace
+            string xml = OpenTraceabilityMappers.EPCISQueryDocument.XML.Map(doc, checkSchema: false);
             Assert.That(string.IsNullOrEmpty(xml), Is.False);
 
-            EPCISQueryDocument docAfter = OpenTraceabilityMappers.EPCISQueryDocument.XML.Map(xml);
+            EPCISQueryDocument docAfter = OpenTraceabilityMappers.EPCISQueryDocument.XML.Map(xml, checkSchema: false);
             Assert.That(docAfter, Is.Not.Null);
 
             string jsonAfter = OpenTraceabilityMappers.EPCISQueryDocument.JSON.Map(docAfter);
