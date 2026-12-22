@@ -98,5 +98,29 @@ namespace OpenTraceability.Tests.Events
             XNamespace ext2 = "http://example.com/ext2/";
             Assert.That(x.Descendants(ext1 + "object").Elements(ext2 + "string").Any(), Is.True);
         }
+
+        [Test]
+        public void WriteJsonLd_SameDocumentTwice_GivesTheSameText()
+        {
+            EPCISDocument doc = ReadJsonLd("gdst_data_withmasterdata.jsonld");
+
+            string first = OpenTraceabilityMappers.EPCISDocument.JSON.Map(doc, checkSchema: false);
+            string second = OpenTraceabilityMappers.EPCISDocument.JSON.Map(doc, checkSchema: false);
+
+            Assert.That(second, Is.EqualTo(first));
+        }
+
+        [Test]
+        public void WriteJsonLd_LeavesTheDocumentNamespacesAndContextsUnchanged()
+        {
+            EPCISDocument doc = ReadJsonLd("gdst_data_withmasterdata.jsonld");
+            var namespacesBefore = new Dictionary<string, string>(doc.Namespaces);
+            var contextsBefore = new List<string>(doc.Contexts);
+
+            OpenTraceabilityMappers.EPCISDocument.JSON.Map(doc, checkSchema: false);
+
+            Assert.That(doc.Namespaces, Is.EquivalentTo(namespacesBefore));
+            Assert.That(doc.Contexts, Is.EqualTo(contextsBefore));
+        }
     }
 }

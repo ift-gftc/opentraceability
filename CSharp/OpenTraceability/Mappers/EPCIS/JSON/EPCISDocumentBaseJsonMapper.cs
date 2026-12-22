@@ -140,13 +140,17 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
             // write the context
             JArray jContext = new JArray();
 
-            if (!doc.Contexts.Contains("https://ref.gs1.org/standards/epcis/epcis-context.jsonld") && !doc.Contexts.Contains("https://gs1.github.io/EPCIS/epcis-context.jsonld"))
+            // Work on copies: writing must leave the caller's document as it was.
+            List<string> contexts = new List<string>(doc.Contexts);
+            Dictionary<string, string> namespaces = new Dictionary<string, string>(doc.Namespaces);
+
+            if (!contexts.Contains("https://ref.gs1.org/standards/epcis/epcis-context.jsonld") && !contexts.Contains("https://gs1.github.io/EPCIS/epcis-context.jsonld"))
             {
-                doc.Contexts.Add("https://ref.gs1.org/standards/epcis/epcis-context.jsonld");
+                contexts.Add("https://ref.gs1.org/standards/epcis/epcis-context.jsonld");
             }
 
             List<string> namespacesAlreadyWritten = new List<string>();
-            foreach (string context in doc.Contexts)
+            foreach (string context in contexts)
             {
                 if (Uri.TryCreate(context, UriKind.Absolute, out var uri))
                 {
@@ -154,8 +158,8 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
                     var ns = JsonContextHelper.ScrapeNamespaces(jc);
                     foreach (var n in ns)
                     {
-                        if (doc.Namespaces.ContainsKey(n.Key))
-                            doc.Namespaces.Remove(n.Key);
+                        if (namespaces.ContainsKey(n.Key))
+                            namespaces.Remove(n.Key);
                     }
 
                     jContext.Add(JToken.FromObject(context));
@@ -176,7 +180,7 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
                 }
             }
 
-            foreach (var ns in doc.Namespaces)
+            foreach (var ns in namespaces)
             {
                 if (!namespacesAlreadyWritten.Contains(ns.Value))
                 {
