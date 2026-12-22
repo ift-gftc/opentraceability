@@ -151,9 +151,11 @@ namespace OpenTraceability.Mappers
                             IList<IEventKDE>? kdes = obj as IList<IEventKDE>;
                             if (kdes != null)
                             {
+                                // A field repeated in XML becomes one JSON key holding an array.
+                                var written = new Dictionary<string, List<JToken>>();
                                 foreach (var kde in kdes)
                                 {
-                                    JToken? xchild = kde.GetJson();
+                                    JToken? xchild = kde is EventKDEObject kdeObject ? kdeObject.GetJson(namespacesReversed) : kde.GetJson();
                                     if (xchild != null)
                                     {
                                         string name = kde.Name;
@@ -166,7 +168,16 @@ namespace OpenTraceability.Mappers
                                             name = namespacesReversed[kde.Namespace] + ":" + name;
                                         }
 
-                                        jpointer[name] = xchild;
+                                        if (written.TryGetValue(name, out List<JToken> previous))
+                                        {
+                                            previous.Add(xchild);
+                                            jpointer[name] = new JArray(previous);
+                                        }
+                                        else
+                                        {
+                                            written[name] = new List<JToken> { xchild };
+                                            jpointer[name] = xchild;
+                                        }
                                     }
                                 }
                             }

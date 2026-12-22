@@ -122,5 +122,31 @@ namespace OpenTraceability.Tests.Events
             Assert.That(doc.Namespaces, Is.EquivalentTo(namespacesBefore));
             Assert.That(doc.Contexts, Is.EqualTo(contextsBefore));
         }
+
+        [Test]
+        public void ConvertXmlToJsonLd_ObjectExtension_KeepsThePrefixes()
+        {
+            EPCISDocument doc = OpenTraceabilityMappers.EPCISDocument.XML.Map(OpenTraceabilityTests.ReadTestData("object_event_all_possible_fields.xml"));
+
+            JObject json = JObject.Parse(OpenTraceabilityMappers.EPCISDocument.JSON.Map(doc, checkSchema: false));
+
+            JToken sensor = json["epcisBody"]!["eventList"]![0]!["sensorElementList"]![0]!;
+            Assert.That((string?)sensor["ext1:object"]?["ext2:string"], Is.EqualTo("stringInObject"));
+            Assert.That((string?)sensor["ext1:object"]?["ext2:object"]?["ext3:string"], Is.EqualTo("stringInObjectInObject"));
+        }
+
+        [Test]
+        public void ConvertXmlToJsonLd_RepeatedObjectExtension_KeepsEveryItem()
+        {
+            EPCISDocument doc = ReadJsonLd("Example-TransactionEvents-2020_07_03y.jsonld");
+            doc.Header = null;
+            EPCISDocument fromXml = OpenTraceabilityMappers.EPCISDocument.XML.Map(OpenTraceabilityMappers.EPCISDocument.XML.Map(doc, checkSchema: false));
+
+            JObject json = JObject.Parse(OpenTraceabilityMappers.EPCISDocument.JSON.Map(fromXml, checkSchema: false));
+
+            JToken? vehicles = json.SelectToken("$..['rail:vehicle']");
+            Assert.That(vehicles, Is.InstanceOf<JArray>());
+            Assert.That(vehicles!.Select(v => (string?)v["rail:vehiclePosition"]), Is.EqualTo(new[] { "1", "2", "3" }));
+        }
     }
 }

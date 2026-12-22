@@ -24,6 +24,39 @@ namespace OpenTraceability.Models.Events.KDEs
             _jsonNamespaces = namespaces;
         }
 
+        internal JToken? GetJson(Dictionary<string, string> namespacesReversed)
+        {
+            if (_xml == null)
+            {
+                return _json;
+            }
+            return ToJsonValue(_xml, namespacesReversed);
+        }
+
+        private static JToken ToJsonValue(XElement x, Dictionary<string, string> namespacesReversed)
+        {
+            if (!x.HasElements)
+            {
+                return new JValue(x.Value);
+            }
+            JObject obj = new JObject();
+            foreach (var group in x.Elements().GroupBy(e => e.Name))
+            {
+                string key = group.Key.LocalName;
+                if (!string.IsNullOrEmpty(group.Key.NamespaceName))
+                {
+                    if (!namespacesReversed.TryGetValue(group.Key.NamespaceName, out string prefix))
+                    {
+                        throw new Exception($"The namespace {group.Key.NamespaceName} is not recognized in the EPCIS Document / EPCIS Query Document.");
+                    }
+                    key = prefix + ":" + key;
+                }
+                List<JToken> values = group.Select(e => ToJsonValue(e, namespacesReversed)).ToList();
+                obj[key] = values.Count == 1 ? values[0] : new JArray(values);
+            }
+            return obj;
+        }
+
         internal IEnumerable<XElement> GetXmlElements()
         {
             if (_xml != null)
