@@ -321,7 +321,9 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
                     JToken? jvalue = jobj[jprop.Name];
                     if (jvalue is JObject)
                     {
-                        json[jprop.Name] = CompressVocab((JObject)jvalue);
+                        // The object is shortened in place, so it is not assigned back: assigning a token that
+                        // still has a parent makes Newtonsoft clone it.
+                        CompressVocab((JObject)jvalue);
                     }
                     else if (jvalue is JArray)
                     {
@@ -329,12 +331,20 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
                         for (int i = 0; i < ja.Count; i++)
                         {
                             JToken jt = ja[i];
-                            ja[i] = CompressVocab(jt);
+                            JToken compressed = CompressVocab(jt);
+                            if (!ReferenceEquals(compressed, jt))
+                            {
+                                ja[i] = compressed;
+                            }
                         }
                     }
                     else if (jvalue != null)
                     {
-                        json[jprop.Name] = CompressVocab(jvalue);
+                        JToken compressed = CompressVocab(jvalue);
+                        if (!ReferenceEquals(compressed, jvalue))
+                        {
+                            json[jprop.Name] = compressed;
+                        }
                     }
                 }
                 return jobj;
