@@ -66,12 +66,13 @@ namespace OpenTraceability.Utility
             }
         }
 
+        private static readonly Regex _splitXPathRegex = new Regex("(?=[^{}]*(?:{[^{}]*}[^{}]*)*$)\\/");
+
         public static List<string> SplitXPath(this string str)
         {
-            Regex r = new Regex("(?=[^{}]*(?:{[^{}]*}[^{}]*)*$)\\/");
-            while (r.IsMatch(str))
+            while (_splitXPathRegex.IsMatch(str))
             {
-                str = r.Replace(str, "%SLASH%");
+                str = _splitXPathRegex.Replace(str, "%SLASH%");
             }
             return str.Split(new[] { "%SLASH%" }, StringSplitOptions.None).ToList();
         }

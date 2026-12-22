@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+	<Optimize>true</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OpenTraceability\OpenTraceability.csproj" />
+    <ProjectReference Include="..\OpenTraceability.GDST\OpenTraceability.GDST.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+	<None Include="..\OpenTraceability.Tests\Data\gdst_data_withmasterdata.jsonld" Link="Data\gdst_data_withmasterdata.jsonld" CopyToOutputDirectory="PreserveNewest" />
+	<None Include="..\OpenTraceability.Tests\Data\Example-TransactionEvents-2020_07_03y.jsonld" Link="Data\Example-TransactionEvents-2020_07_03y.jsonld" CopyToOutputDirectory="PreserveNewest" />
+	<None Include="..\OpenTraceability.Tests\Data\AssociationEvent-a.jsonld" Link="Data\AssociationEvent-a.jsonld" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
