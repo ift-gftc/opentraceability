@@ -122,6 +122,18 @@ namespace OpenTraceability.Utility
 
             using JsonDocument jDoc = JsonDocument.Parse(jsonStr);
 
+            // Most documents are valid. The flag format stops at the first failure and builds no
+            // messages; the hierarchical report below is only needed to explain a rejection.
+            EvaluationResults quickResults = schema.Evaluate(
+                jDoc.RootElement,
+                new EvaluationOptions
+                {
+                    OutputFormat = OutputFormat.Flag
+                });
+
+            if (quickResults.IsValid)
+                return JsonSchemaValidationResult.Valid;
+
             // The hierarchical format keeps the parent/child relationship between evaluation nodes.
             // The list format flattens it away, and that relationship is what tells a real failure
             // apart from a branch that did not matter.

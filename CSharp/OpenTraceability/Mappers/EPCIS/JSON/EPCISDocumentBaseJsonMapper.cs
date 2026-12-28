@@ -102,16 +102,27 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
             }
 
             // read header information
-            document.Header = new Models.Common.StandardBusinessDocumentHeader();
+            string sender = json["sender"]?.ToString() ?? string.Empty;
+            string receiver = json["receiver"]?.ToString() ?? string.Empty;
+            string instanceIdentifier = json["instanceIdentifier"]?.ToString() ?? string.Empty;
+            if (sender != string.Empty || receiver != string.Empty || instanceIdentifier != string.Empty)
+            {
+                document.Header = new Models.Common.StandardBusinessDocumentHeader();
+                document.Header.HeaderVersion = "1.0";
 
-            document.Header.Sender = new Models.Common.SBDHOrganization();
-            document.Header.Sender.Identifier = json["sender"]?.ToString() ?? string.Empty;
+                document.Header.Sender = new Models.Common.SBDHOrganization();
+                document.Header.Sender.Identifier = sender;
 
-            document.Header.Receiver = new Models.Common.SBDHOrganization();
-            document.Header.Receiver.Identifier = json["receiver"]?.ToString() ?? string.Empty;
+                document.Header.Receiver = new Models.Common.SBDHOrganization();
+                document.Header.Receiver.Identifier = receiver;
 
-            document.Header.DocumentIdentification = new Models.Common.SBDHDocumentIdentification();
-            document.Header.DocumentIdentification.InstanceIdentifier = json["instanceIdentifier"]?.ToString() ?? string.Empty;
+                document.Header.DocumentIdentification = new Models.Common.SBDHDocumentIdentification();
+                document.Header.DocumentIdentification.Standard = "GS1";
+                document.Header.DocumentIdentification.TypeVersion = "3.0";
+                document.Header.DocumentIdentification.InstanceIdentifier = instanceIdentifier;
+                document.Header.DocumentIdentification.Type = "Events";
+                document.Header.DocumentIdentification.CreationDateAndTime = document.CreationDate;
+            }
 
             return (document, json);
         }
@@ -129,13 +140,17 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
             // write the context
             JArray jContext = new JArray();
 
-            if (!doc.Contexts.Contains("https://ref.gs1.org/standards/epcis/epcis-context.jsonld") && !doc.Contexts.Contains("https://gs1.github.io/EPCIS/epcis-context.jsonld"))
+            // Work on copies: writing must leave the caller's document as it was.
+            List<string> contexts = new List<string>(doc.Contexts);
+            Dictionary<string, string> namespaces = new Dictionary<string, string>(doc.Namespaces);
+
+            if (!contexts.Contains("https://ref.gs1.org/standards/epcis/epcis-context.jsonld") && !contexts.Contains("https://gs1.github.io/EPCIS/epcis-context.jsonld"))
             {
-                doc.Contexts.Add("https://ref.gs1.org/standards/epcis/epcis-context.jsonld");
+                contexts.Add("https://ref.gs1.org/standards/epcis/epcis-context.jsonld");
             }
 
             List<string> namespacesAlreadyWritten = new List<string>();
-            foreach (string context in doc.Contexts)
+            foreach (string context in contexts)
             {
                 if (Uri.TryCreate(context, UriKind.Absolute, out var uri))
                 {
@@ -143,8 +158,8 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
                     var ns = JsonContextHelper.ScrapeNamespaces(jc);
                     foreach (var n in ns)
                     {
-                        if (doc.Namespaces.ContainsKey(n.Key))
-                            doc.Namespaces.Remove(n.Key);
+                        if (namespaces.ContainsKey(n.Key))
+                            namespaces.Remove(n.Key);
                     }
 
                     jContext.Add(JToken.FromObject(context));
@@ -165,7 +180,7 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
                 }
             }
 
-            foreach (var ns in doc.Namespaces)
+            foreach (var ns in namespaces)
             {
                 if (!namespacesAlreadyWritten.Contains(ns.Value))
                 {
@@ -321,7 +336,9 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
                     JToken? jvalue = jobj[jprop.Name];
                     if (jvalue is JObject)
                     {
-                        json[jprop.Name] = CompressVocab((JObject)jvalue);
+                        // The object is shortened in place, so it is not assigned back: assigning a token that
+                        // still has a parent makes Newtonsoft clone it.
+                        CompressVocab((JObject)jvalue);
                     }
                     else if (jvalue is JArray)
                     {
@@ -329,12 +346,20 @@ namespace OpenTraceability.Mappers.EPCIS.JSON
                         for (int i = 0; i < ja.Count; i++)
                         {
                             JToken jt = ja[i];
-                            ja[i] = CompressVocab(jt);
+                            JToken compressed = CompressVocab(jt);
+                            if (!ReferenceEquals(compressed, jt))
+                            {
+                                ja[i] = compressed;
+                            }
                         }
                     }
                     else if (jvalue != null)
                     {
-                        json[jprop.Name] = CompressVocab(jvalue);
+                        JToken compressed = CompressVocab(jvalue);
+                        if (!ReferenceEquals(compressed, jvalue))
+                        {
+                            json[jprop.Name] = compressed;
+                        }
                     }
                 }
                 return jobj;

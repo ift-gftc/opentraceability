@@ -17,6 +17,100 @@ namespace OpenTraceability.Models.Events.KDEs
         private XElement? _xml = null;
         private JToken? _json = null;
 
+        private Dictionary<string, string> _jsonNamespaces = new Dictionary<string, string>();
+
+        internal void SetJsonNamespaces(Dictionary<string, string> namespaces)
+        {
+            _jsonNamespaces = namespaces;
+        }
+
+        internal JToken? GetJson(Dictionary<string, string> namespacesReversed)
+        {
+            if (_xml == null)
+            {
+                return _json;
+            }
+            return ToJsonValue(_xml, namespacesReversed);
+        }
+
+        private static JToken ToJsonValue(XElement x, Dictionary<string, string> namespacesReversed)
+        {
+            if (!x.HasElements)
+            {
+                return new JValue(x.Value);
+            }
+            JObject obj = new JObject();
+            foreach (var group in x.Elements().GroupBy(e => e.Name))
+            {
+                string key = group.Key.LocalName;
+                if (!string.IsNullOrEmpty(group.Key.NamespaceName))
+                {
+                    if (!namespacesReversed.TryGetValue(group.Key.NamespaceName, out string prefix))
+                    {
+                        throw new Exception($"The namespace {group.Key.NamespaceName} is not recognized in the EPCIS Document / EPCIS Query Document.");
+                    }
+                    key = prefix + ":" + key;
+                }
+                List<JToken> values = group.Select(e => ToJsonValue(e, namespacesReversed)).ToList();
+                obj[key] = values.Count == 1 ? values[0] : new JArray(values);
+            }
+            return obj;
+        }
+
+        internal IEnumerable<XElement> GetXmlElements()
+        {
+            if (_xml != null)
+            {
+                return new[] { _xml };
+            }
+            if (_json == null)
+            {
+                return Enumerable.Empty<XElement>();
+            }
+            return ToElements((XNamespace)Namespace + Name, _json);
+        }
+
+        private IEnumerable<XElement> ToElements(XName name, JToken token)
+        {
+            if (token is JArray array)
+            {
+                return array.SelectMany(item => ToElements(name, item)).ToList();
+            }
+            if (token is JObject obj)
+            {
+                XElement x = new XElement(name);
+                foreach (JProperty p in obj.Properties().Where(p => !p.Name.StartsWith("@")))
+                {
+                    x.Add(ToElements(ResolveName(p.Name), p.Value));
+                }
+                return new[] { x };
+            }
+            return new[] { new XElement(name, ToText(token)) };
+        }
+
+        private XName ResolveName(string key)
+        {
+            int colon = key.IndexOf(':');
+            if (colon < 0)
+            {
+                return XmlConvert.EncodeLocalName(key);
+            }
+            string prefix = key.Substring(0, colon);
+            if (!_jsonNamespaces.TryGetValue(prefix, out string ns))
+            {
+                throw new Exception($"The extension field {Name} has a key '{key}' whose prefix '{prefix}' is not a known namespace.");
+            }
+            return (XNamespace)ns + key.Substring(colon + 1);
+        }
+
+        private static string ToText(JToken token)
+        {
+            if (token.Type == JTokenType.Null) return string.Empty;
+            if (token.Type == JTokenType.String) return (string)token!;
+            if (token.Type == JTokenType.Boolean) return ((bool)token) ? "true" : "false";
+            return JsonConvert.DeserializeObject<string>(token.ToString(Newtonsoft.Json.Formatting.None), new JsonSerializerSettings { DateParseHandling = DateParseHandling.None }) ?? string.Empty;
+        }
+
         public Type ValueType => typeof(object);
         public object? Value
         {
@@ -88,73 +182,12 @@ namespace OpenTraceability.Models.Events.KDEs
             _json = null;
         }
 
+        /// <summary>
+        /// Returns the value as XML. A JSON array gives several elements; this returns the first.
+        /// </summary>
         public XElement? GetXml()
         {
-            try
-            {
-                if (_xml != null)
-                {
-                    return _xml;
-                }
-                else if (_json != null)
-                {
-                    string? xmlStr = string.Empty;
-
-                    JArray? jArray = _json as JArray;
-                    JObject? j = _json as JObject;
-                    if (j != null && j.Properties().Count() > 1)
-                    {
-                        xmlStr = (JsonConvert.DeserializeXmlNode(_json.ToString(), Namespace + Name) as XmlDocument)?.OuterXml
-                            ?? throw new Exception("Failed to deserialize the JSON into an XML document. json=" + _json.ToString());
-                        XElement x = new XElement(XElement.Parse(xmlStr));
-                        return x;
-                    }
-                    else if (jArray != null)
-                    {
-                        XElement xList = new XElement(Namespace + Name);
-                        foreach (var jItem in jArray)
-                        {
-                            JObject? jObj = jItem as JObject;
-                            if (jObj != null)
-                            {
-                                string itemXML = (JsonConvert.DeserializeXmlNode(jObj.ToString(), $"{Namespace}{Name}-item") as XmlDocument)?.OuterXml
-                                    ?? throw new Exception("Failed to deserialize the JSON into an XML document. json=" + jObj.ToString());
-                                XElement xItem = new XElement(XElement.Parse(itemXML));
-                                xList.Add(xItem);
-                            }
-                            else if (jItem as JArray == null)
-                            {
-                                XElement xItem = new XElement($"{Namespace}{Name}-item", jItem.ToString());
-                                xList.Add(xItem);
-                            }
-                        }
-                        return xList;
-                    }
-                    else
-                    {
-                        xmlStr = (JsonConvert.DeserializeXmlNode(_json.ToString()) as XmlDocument)?.OuterXml;
-                    }
-
-                    if (xmlStr != null && !string.IsNullOrEmpty(xmlStr))
-                    {
-                        XElement x = new XElement((XNamespace)Namespace + Name, XElement.Parse(xmlStr));
-                        return x;
-                    }
-                    else
-                    {
-                        return null;
-                    }
-                }
-                else
-                {
-                    return null;
-                }
-            }
-            catch (Exception ex)
-            {
-                OTLogger.Error(ex);
-                return null;
-            }
+            return GetXmlElements().FirstOrDefault();
         }
     }
 }

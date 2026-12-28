@@ -255,6 +255,11 @@ namespace OpenTraceability.Mappers
                             {
                                 foreach (var kde in kdes)
                                 {
+                                    if (kde is EventKDEObject kdeObject)
+                                    {
+                                        xvalue.Add(kdeObject.GetXmlElements());
+                                        continue;
+                                    }
                                     XElement? xchild = kde.GetXml();
                                     if (xchild != null)
                                     {
