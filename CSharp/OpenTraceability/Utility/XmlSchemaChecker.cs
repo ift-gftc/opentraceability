@@ -12,13 +12,6 @@ namespace OpenTraceability.Utility
 {
     public class XmlSchemaChecker
     {
-        // Schemas whose own xsd:import points at a location that no longer resolves: the listed schemas
-        // are added to the set first, so the import is satisfied from the set.
-        private static readonly Dictionary<string, string[]> CompanionSchemas = new Dictionary<string, string[]>
-        {
-            { "https://ref.gs1.org/standards/epcis/epcglobal-epcis-query-2_0.xsd", new[] { "https://ref.gs1.org/standards/epcis/epcglobal-epcis-2_0.xsd" } },
-        };
-
         private readonly object _cacheLock = new object();
         private Dictionary<string, CachedXmlSchema> _cache = new Dictionary<string, CachedXmlSchema>();
 
@@ -97,16 +90,10 @@ namespace OpenTraceability.Utility
         {
             try
             {
+                EmbeddedXmlSchemaResolver resolver = new EmbeddedXmlSchemaResolver();
                 XmlSchemaSet schemaSet = new XmlSchemaSet();
-                schemaSet.XmlResolver = new XmlUrlResolver();
-                if (CompanionSchemas.TryGetValue(url, out string[] companions))
-                {
-                    foreach (string companion in companions)
-                    {
-                        schemaSet.Add(ReadSchema(companion));
-                    }
-                }
-                schemaSet.Add(ReadSchema(url));
+                schemaSet.XmlResolver = resolver;
+                schemaSet.Add(ReadSchema(url, resolver));
                 schemaSet.Compile();
                 return schemaSet;
             }
@@ -116,9 +103,9 @@ namespace OpenTraceability.Utility
             }
         }
 
-        private static XmlSchema ReadSchema(string url)
+        private static XmlSchema ReadSchema(string url, XmlResolver resolver)
         {
-            using (XmlReader reader = XmlReader.Create(url))
+            using (XmlReader reader = XmlReader.Create(url, new XmlReaderSettings { XmlResolver = resolver }))
             {
                 return XmlSchema.Read(reader, null) ?? throw new InvalidOperationException("The XML schema at " + url + " is empty.");
             }

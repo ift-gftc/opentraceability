@@ -44,6 +44,7 @@
 		<None Remove="Utility\Data\UnitSystems.xml" />
 		<None Remove="Utility\Data\uoms.json" />
 		<None Remove="Utility\Data\UOMs.xml" />
+		<None Remove="Utility\Data\XmlSchemas\**\*.xsd" />
 		<None Remove="Queries\" />
 	</ItemGroup>
 
@@ -54,6 +55,11 @@
 	<ItemGroup>
 		<EmbeddedResource Include="Utility\Data\DigitalLinkSchema.json" />
 		<EmbeddedResource Include="Utility\Data\LinksetSchema.json" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Unmodified copies of the published schemas; EmbeddedXmlSchemaResolver maps their URLs to these files. -->
+		<EmbeddedResource Include="Utility\Data\XmlSchemas\**\*.xsd" />
 	</ItemGroup>
 
 	<ItemGroup>

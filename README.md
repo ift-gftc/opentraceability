@@ -29,7 +29,7 @@ Changes that may require updates when moving from 1.x:
 - Owning party and information provider on master data are deprecated.
 - `LocationMasterData` no longer has `geoFence`; address or geo is required only for land facilities, and `gs1:GeoShape` is accepted in geo.
 - The `LE` query parameters are obsolete, because EPCIS 2.0 does not support them.
-- XML schema validation fails when it cannot run (for example, without access to the GS1 schemas) instead of accepting the document.
+- XML schema validation fails when it cannot run instead of accepting the document.
 - A document read from JSON-LD without sender, receiver and instance identifier has no header (`Header` is `null`).
 
 New:
@@ -37,6 +37,7 @@ New:
 - An event hash generator following the EPCIS 2.0 standard.
 - Support for the latest Digital Link linksets, keeping the earlier resolution.
 - Custom headers on Digital Link, master data and EPCIS queries without changing the HTTP client defaults.
+- The EPCIS 1.2 and 2.0 XML schemas are included in the package, so XML schema validation does not need network access.
 - JSON schema errors name the field that failed, with a limit on the number of errors reported.
 - A test traceability server package and Docker image, and a benchmark project.
 
