@@ -1,15 +1,9 @@
 ﻿using Newtonsoft.Json.Linq;
-using Newtonsoft.Json.Schema;
-using Nito.AsyncEx;
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net.Http;
-using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using System.Xml.Linq;
 
 namespace OpenTraceability.Utility
 {
@@ -20,38 +14,40 @@ namespace OpenTraceability.Utility
     }
 
     /// <summary>
-    /// A utility class for fetching a JSON-LD context file from a URL.
+    /// A utility class for resolving the JSON-LD contexts listed in an EPCIS document.
     /// </summary>
     public static class JsonContextHelper
     {
-        static AsyncLock _lock = new AsyncLock();
-        static ConcurrentDictionary<string, JObject> _contextCache = new ConcurrentDictionary<string, JObject>();
-
-        public static async Task<JObject> GetJsonLDContextAsync(string contextURL)
+        /// <summary>
+        /// The GS1 EPCIS context URLs, all served from the embedded copy of the context.
+        /// </summary>
+        private static readonly HashSet<string> _gs1EpcisContextUrls = new HashSet<string>(StringComparer.Ordinal)
         {
-            if (!_contextCache.TryGetValue(contextURL, out JObject jContext))
+            "https://ref.gs1.org/standards/epcis/epcis-context.jsonld",
+            "https://ref.gs1.org/standards/epcis/2.0.0/epcis-context.jsonld",
+            "https://gs1.github.io/EPCIS/epcis-context.jsonld",
+        };
+
+        private static readonly Lazy<JObject> _gs1EpcisContext = new Lazy<JObject>(() =>
+        {
+            EmbeddedResourceLoader loader = new EmbeddedResourceLoader();
+            string json = loader.ReadString("OpenTraceability", "OpenTraceability.Utility.Data.EPCISJsonContext.jsonld");
+            return JObject.Parse(json)["@context"] as JObject ?? throw new Exception("The embedded EPCIS JSON-LD context has no @context object.");
+        });
+
+        /// <summary>
+        /// Resolves a JSON-LD context URL. The GS1 EPCIS context URLs resolve to the embedded copy of
+        /// the context. Any other URL is never fetched, because it comes from the document being read
+        /// and is chosen by its sender: it resolves to an empty context that contributes no namespaces.
+        /// </summary>
+        public static Task<JObject> GetJsonLDContextAsync(string contextURL)
+        {
+            if (_gs1EpcisContextUrls.Contains(contextURL))
             {
-                using (await _lock.LockAsync())
-                {
-                    if (contextURL == "https://ref.gs1.org/standards/epcis/epcis-context.jsonld" || contextURL == "https://gs1.github.io/EPCIS/epcis-context.jsonld")
-                    {
-                        EmbeddedResourceLoader loader = new EmbeddedResourceLoader();
-                        string json = loader.ReadString("OpenTraceability", "OpenTraceability.Utility.Data.EPCISJsonContext.jsonld");
-                        jContext = JObject.Parse(json);
-                        _contextCache.TryAdd(contextURL, jContext);
-                    }
-                    else
-                    {
-                        using (HttpClient client = new HttpClient())
-                        {
-                            jContext = JObject.Parse(await client.GetStringAsync(contextURL));
-                            _contextCache.TryAdd(contextURL, jContext);
-                        }
-                    }
-                }
+                return Task.FromResult(_gs1EpcisContext.Value);
             }
 
-            return jContext["@context"] as JObject ?? throw new Exception("Failed to fetched JSON-LD context from " + contextURL);
+            return Task.FromResult(new JObject());
         }
 
         public static Dictionary<string, string> ScrapeNamespaces(JObject jContext)
